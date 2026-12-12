@@ -35,6 +35,8 @@ UMP 연구는 개별 질문에 대한 답변을 개선하는 것을 넘어, AI�
 
 - [네이버 블로그 — Research Log #0001 상세 연구 일지](https://blog.naver.com/dodalabo/224513772248)
 
+- [Threads — Research Log #0001 (공유 링크)](https://www.threads.com/share/FOW1z19TS)
+
 ## 다음 기록
 
 UMP의 초기 빌드: 확인 가능한 최초 버전의 설계 목적, 구성 및 한계.
