@@ -36,6 +36,6 @@ GitHub는 공개 연구 자료의 원본 저장소입니다. 각 공식 채널�
 - [네이버 블로그 — 상세 연구 일지](https://blog.naver.com/dodalabo/224513772248)
 - [Threads — 연구 소식 (공유 링크)](https://www.threads.com/share/FOW1z19TS)
 
-Instagram의 개별 연구 게시물 주소는 확보 후 추가합니다.
+- [Instagram — Research Log #0001](https://www.instagram.com/p/Dg2NJx2BuWG/)
 
 **DODALAB / dodalabo**
