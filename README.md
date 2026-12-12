@@ -25,12 +25,17 @@ AI 프롬프트, 에이전트, 자동화, 소프트웨어 및 게임 개발 등 
 
 ## 채널
 
-GitHub는 공개 연구 자료의 원본 저장소입니다.
+GitHub는 공개 연구 자료의 원본 저장소입니다. 각 공식 채널에서 연구 소식과 상세 기록을 확인할 수 있습니다.
 
-- [네이버 블로그 — Research Log #0001 상세 연구 일지](https://blog.naver.com/dodalabo/224513772248)
+- [네이버 블로그 — dodalabo](https://blog.naver.com/dodalabo)
+- [Threads — @doda_labo](https://www.threads.com/@doda_labo)
+- [Instagram — @doda_labo](https://www.instagram.com/doda_labo/)
 
-- [Threads — Research Log #0001 (공유 링크)](https://www.threads.com/share/FOW1z19TS)
+### Research Log #0001 관련 게시물
 
-Instagram은 게시물 주소가 확보되면 연결합니다.
+- [네이버 블로그 — 상세 연구 일지](https://blog.naver.com/dodalabo/224513772248)
+- [Threads — 연구 소식 (공유 링크)](https://www.threads.com/share/FOW1z19TS)
+
+Instagram의 개별 연구 게시물 주소는 확보 후 추가합니다.
 
 **DODALAB / dodalabo**
