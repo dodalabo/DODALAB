@@ -25,6 +25,10 @@ AI 프롬프트, 에이전트, 자동화, 소프트웨어 및 게임 개발 등 
 
 ## 채널
 
-GitHub는 공개 연구 자료의 원본 저장소입니다. 네이버 블로그, Threads, Instagram의 확정된 주소는 확인 후 연결합니다.
+GitHub는 공개 연구 자료의 원본 저장소입니다.
+
+- [네이버 블로그 — Research Log #0001 상세 연구 일지](https://blog.naver.com/dodalabo/224513772248)
+
+Threads와 Instagram은 게시물 주소가 확보되면 연결합니다.
 
 **DODALAB / dodalabo**
