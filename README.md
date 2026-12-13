@@ -6,6 +6,12 @@
 
 Independent AI, software and automation research lab.
 
+## 최신 연구 / Latest Research
+
+[Research Log #0002 — 초기 빌드의 흔적과 V4.0 구조 분석](UMP/research/0002-early-build-review.md)
+
+보존된 V4.0 문서의 설계와 검증 과제를 정리했습니다. 최초 빌드 확정이나 성능 비교 실험을 다룬 기록은 아닙니다.
+
 ## 연구 자료실
 
 - [전체 연구 목록 / Research Index](RESEARCH_INDEX.md)
