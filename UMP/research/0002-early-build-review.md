@@ -38,6 +38,11 @@ UMP가 목표대로 작동한다면 반복 지시와 재작업을 줄이고, 복
 
 V4.0의 운영 구조와 후속 버전에서 확인 가능한 변화 및 검증 과제를 살펴본다.
 
+## 관련 게시물
+
+- [네이버 블로그 — Research Log #0002 상세 연구 일지](https://blog.naver.com/dodalabo/224514355538)
+- [Threads — Research Log #0002](https://www.threads.com/@doda_labo/post/Dg4BCsXGFnL)
+
 **DODALAB — Research. Build. Evolve.**
 
 [이전 연구 #0001](0001-research-start.md) · [전체 연구 목록](../../RESEARCH_INDEX.md)
