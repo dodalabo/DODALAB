@@ -42,6 +42,7 @@ V4.0의 운영 구조와 후속 버전에서 확인 가능한 변화 및 검증 
 
 - [네이버 블로그 — Research Log #0002 상세 연구 일지](https://blog.naver.com/dodalabo/224514355538)
 - [Threads — Research Log #0002](https://www.threads.com/@doda_labo/post/Dg4BCsXGFnL)
+- [Instagram — Research Log #0002](https://www.instagram.com/p/Dg4B0oghizc/)
 
 **DODALAB — Research. Build. Evolve.**
 
