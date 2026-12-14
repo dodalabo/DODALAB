@@ -8,7 +8,12 @@ AI의 조사, 판단, 실행 및 검증을 지원하는 공통 지침을 연구�
 |---|---|---|
 | 0001 | [연구의 시작](research/0001-research-start.md) | 공개 |
 | 0002 | [초기 빌드의 흔적과 V4.0 구조 분석](research/0002-early-build-review.md) | 공개 |
+| 0003 | [지침의 통합과 적응형 AI 운영 체계](research/0003-adaptive-operating-system.md) | 공개 |
 
 초기 빌드부터 순차적으로 연구 기록을 복원하여 공개합니다. 버전 원문과 검증 자료는 확인 및 공개 범위 검토 후 등록합니다.
+
+## 공개 버전
+
+- [UMP V5.0 RC2 원문 (TXT)](versions/V5.0-RC2/UMP_V5_RC2.txt) · [사용 설명서](versions/V5.0-RC2/README.md)
 
 [전체 연구 목록](../RESEARCH_INDEX.md) · [DODALAB](../README.md)
