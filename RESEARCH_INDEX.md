@@ -5,6 +5,7 @@
 | 0001 | [UMP](UMP/README.md) | [연구의 시작](UMP/research/0001-research-start.md) | 공개 |
 | 0002 | [UMP](UMP/README.md) | [초기 빌드의 흔적과 V4.0 구조 분석](UMP/research/0002-early-build-review.md) | 공개 |
 | 0003 | [UMP](UMP/README.md) | [지침의 통합과 적응형 AI 운영 체계](UMP/research/0003-adaptive-operating-system.md) | 공개 |
+| 0004 | [UMP](UMP/README.md) | [프롬프트 지침의 개선을 어떻게 검증할 것인가](UMP/research/0004-comparison-design.md) | 공개 |
 
 연구 번호는 프로젝트와 게시 플랫폼을 연결하는 공통 식별자입니다. 실제 공개된 기록만 이 목록에 등록합니다.
 

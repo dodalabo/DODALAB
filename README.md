@@ -8,6 +8,14 @@ Independent AI, software and automation research lab.
 
 ## 최신 연구 / Latest Research
 
+[Research Log #0004 — 프롬프트 지침의 개선을 어떻게 검증할 것인가](UMP/research/0004-comparison-design.md)
+
+같은 일을 맡기고 지침만 바꾸면 누락과 재작업이 줄어들까? UMP V4.0과 V5.0 RC2를 같은 조건에서 비교할 방법을 정리했습니다. 실제 성능 비교는 아직 시작하지 않았습니다.
+
+- [독자용 프롬프트 비교 노트 (A4 PDF)](UMP/resources/0004/DODALAB_0004_Comparison_Note.pdf) · [직접 다운로드](https://raw.githubusercontent.com/dodalabo/DODALAB/main/UMP/resources/0004/DODALAB_0004_Comparison_Note.pdf)
+
+## 이전 연구 / Previous Research
+
 [Research Log #0003 — 지침의 통합과 적응형 AI 운영 체계](UMP/research/0003-adaptive-operating-system.md)
 
 V4.0과 V5.0 RC2의 실제 보존 문서를 비교하고, 승인된 V5.0 RC2 원문 및 사용 설명서를 공개합니다. 실제 성능 비교는 아직 수행하지 않았습니다.
@@ -15,7 +23,7 @@ V4.0과 V5.0 RC2의 실제 보존 문서를 비교하고, 승인된 V5.0 RC2 원
 - [UMP V5.0 RC2 TXT 다운로드](https://raw.githubusercontent.com/dodalabo/DODALAB/main/UMP/versions/V5.0-RC2/UMP_V5_RC2.txt)
 - [사용 설명서](UMP/versions/V5.0-RC2/README.md)
 
-이전 연구: [Research Log #0002 — 초기 빌드의 흔적과 V4.0 구조 분석](UMP/research/0002-early-build-review.md)
+[Research Log #0002 — 초기 빌드의 흔적과 V4.0 구조 분석](UMP/research/0002-early-build-review.md)
 
 보존된 V4.0 문서의 설계와 검증 과제를 정리했습니다. 최초 빌드 확정이나 성능 비교 실험을 다룬 기록은 아닙니다.
 
