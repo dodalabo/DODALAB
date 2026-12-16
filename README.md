@@ -6,6 +6,12 @@
 
 Independent AI, software and automation research lab.
 
+## [DODA TIP · 무료 자료실](DODA-TIP/)
+
+[**001 · ChatGPT로 글을 줄일 때 신청 마감까지 남기는 법**](DODA-TIP/001/)
+
+공지문, 회의록, 업무 메일에 쓰는 프롬프트 9종을 골라 복사하세요. [텍스트 열기](DODA-TIP/001/DODA_TIP_001_Prompts.txt) · [독자용 PDF](DODA-TIP/001/DODA_TIP_001.pdf)
+
 ## 최신 연구 / Latest Research
 
 [Research Log #0004 — 프롬프트 지침의 개선을 어떻게 검증할 것인가](UMP/research/0004-comparison-design.md)
