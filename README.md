@@ -14,13 +14,20 @@ Independent AI, software and automation research lab.
 
 ## 최신 연구 / Latest Research
 
+[Research Log #0005 — AI한테 왜 자꾸 같은 말을 할까? UMP V5.5로 가는 길](UMP/research/0005-ump-v55-resuming-work.md)
+
+AI에게 같은 부탁을 여러 번 하게 되는 문제를 UMP에서 어떻게 다뤘는지 살펴봤어요. V5.5 후보판부터 정식판까지 지침을 수정한 과정과 여섯 파일의 검증 결과를 정리했어요. 실제 반복 요청이 줄었는지는 아직 확인하지 못했어요.
+
+- [작업 재개 메모 · 인쇄용 PDF](UMP/resources/0005/DODALAB_0005_Restart_Note.pdf) · [PDF 다운로드](https://raw.githubusercontent.com/dodalabo/DODALAB/main/UMP/resources/0005/DODALAB_0005_Restart_Note.pdf)
+- [작업 재개 메모 · 복사용 TXT](UMP/resources/0005/DODALAB_0005_Restart_Note.txt) · [텍스트 원문](https://raw.githubusercontent.com/dodalabo/DODALAB/main/UMP/resources/0005/DODALAB_0005_Restart_Note.txt)
+
+## 이전 연구 / Previous Research
+
 [Research Log #0004 — 프롬프트 지침의 개선을 어떻게 검증할 것인가](UMP/research/0004-comparison-design.md)
 
 같은 일을 맡기고 지침만 바꾸면 누락과 재작업이 줄어들까? UMP V4.0과 V5.0 RC2를 같은 조건에서 비교할 방법을 정리했습니다. 실제 성능 비교는 아직 시작하지 않았습니다.
 
 - [독자용 프롬프트 비교 노트 (A4 PDF)](UMP/resources/0004/DODALAB_0004_Comparison_Note.pdf) · [직접 다운로드](https://raw.githubusercontent.com/dodalabo/DODALAB/main/UMP/resources/0004/DODALAB_0004_Comparison_Note.pdf)
-
-## 이전 연구 / Previous Research
 
 [Research Log #0003 — 지침의 통합과 적응형 AI 운영 체계](UMP/research/0003-adaptive-operating-system.md)
 
