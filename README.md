@@ -14,21 +14,14 @@ Independent AI, software and automation research lab.
 
 ## 최신 연구 / Latest Research
 
-[Research Log #0006 · AI에게 최저가를 묻기 전에 — UMP V6.0으로 가는 길](UMP/research/0006-ump-v60-comparing-choices.md)
-
-가상의 가격표에서 점토를 9팩 사면 A가, 10팩 사면 B가 더 저렴해요. 도예 수업을 예로 들어 UMP V5.5에서 V6.0까지 비교 기준과 검증 방법을 어떻게 다듬었는지 살펴봤어요. 지침 14개와 변경 내역 12개를 다시 확인했고, 예비 시험의 응답은 당시 수집되지 않았어요.
-
-- [조건을 바꿔 보는 비교 메모 · 인쇄용 PDF](UMP/resources/0006/DODALAB_0006_Choice_Note.pdf) · [PDF 다운로드](https://raw.githubusercontent.com/dodalabo/DODALAB/main/UMP/resources/0006/DODALAB_0006_Choice_Note.pdf)
-- [비교 메모 · 복사용 TXT](UMP/resources/0006/DODALAB_0006_Choice_Note.txt) · [텍스트 원문](https://raw.githubusercontent.com/dodalabo/DODALAB/main/UMP/resources/0006/DODALAB_0006_Choice_Note.txt)
-
-## 이전 연구 / Previous Research
-
 [Research Log #0005 — AI한테 왜 자꾸 같은 말을 할까? UMP V5.5로 가는 길](UMP/research/0005-ump-v55-resuming-work.md)
 
 AI에게 같은 부탁을 여러 번 하게 되는 문제를 UMP에서 어떻게 다뤘는지 살펴봤어요. V5.5 후보판부터 정식판까지 지침을 수정한 과정과 여섯 파일의 검증 결과를 정리했어요. 실제 반복 요청이 줄었는지는 아직 확인하지 못했어요.
 
 - [작업 재개 메모 · 인쇄용 PDF](UMP/resources/0005/DODALAB_0005_Restart_Note.pdf) · [PDF 다운로드](https://raw.githubusercontent.com/dodalabo/DODALAB/main/UMP/resources/0005/DODALAB_0005_Restart_Note.pdf)
 - [작업 재개 메모 · 복사용 TXT](UMP/resources/0005/DODALAB_0005_Restart_Note.txt) · [텍스트 원문](https://raw.githubusercontent.com/dodalabo/DODALAB/main/UMP/resources/0005/DODALAB_0005_Restart_Note.txt)
+
+## 이전 연구 / Previous Research
 
 [Research Log #0004 — 프롬프트 지침의 개선을 어떻게 검증할 것인가](UMP/research/0004-comparison-design.md)
 
