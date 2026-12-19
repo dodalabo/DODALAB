@@ -14,14 +14,21 @@ Independent AI, software and automation research lab.
 
 ## 최신 연구 / Latest Research
 
+[Research Log #0006 — AI가 틀린 걸까요? 채점표가 틀린 걸까요? — UMP V5.5 후속 연구](UMP/research/0006-ump-v55-scoring-review.md)
+
+도예 수업 공지 여덟 편을 두 가지 규칙으로 채점해 봤어요. 두 규칙 모두 제 기준과 네 번 일치했는데, 제대로 쓴 공지에 수정을 요구한 횟수는 달랐어요. 가상 공지를 직접 채점하면서 어떤 차이가 생기는지 확인해 보세요.
+
+- [실습판 HTML](UMP/resources/0006/DODALAB_0006_Scoring_Lab.html) · [인쇄용 PDF](UMP/resources/0006/DODALAB_0006_Scoring_Note.pdf) · [검토 질문 TXT](UMP/resources/0006/DODALAB_0006_Scoring_Note.txt) · [판정 결과 CSV](UMP/resources/0006/DODALAB_0006_Scoring_Results.csv)
+- HTML 실습판은 파일을 내려받아 브라우저에서 열어 주세요.
+
+## 이전 연구 / Previous Research
+
 [Research Log #0005 — AI한테 왜 자꾸 같은 말을 할까? UMP V5.5로 가는 길](UMP/research/0005-ump-v55-resuming-work.md)
 
 AI에게 같은 부탁을 여러 번 하게 되는 문제를 UMP에서 어떻게 다뤘는지 살펴봤어요. V5.5 후보판부터 정식판까지 지침을 수정한 과정과 여섯 파일의 검증 결과를 정리했어요. 실제 반복 요청이 줄었는지는 아직 확인하지 못했어요.
 
 - [작업 재개 메모 · 인쇄용 PDF](UMP/resources/0005/DODALAB_0005_Restart_Note.pdf) · [PDF 다운로드](https://raw.githubusercontent.com/dodalabo/DODALAB/main/UMP/resources/0005/DODALAB_0005_Restart_Note.pdf)
 - [작업 재개 메모 · 복사용 TXT](UMP/resources/0005/DODALAB_0005_Restart_Note.txt) · [텍스트 원문](https://raw.githubusercontent.com/dodalabo/DODALAB/main/UMP/resources/0005/DODALAB_0005_Restart_Note.txt)
-
-## 이전 연구 / Previous Research
 
 [Research Log #0004 — 프롬프트 지침의 개선을 어떻게 검증할 것인가](UMP/research/0004-comparison-design.md)
 

@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>AI가 틀린 걸까요? 채점표가 틀린 걸까요? · 도다랩 #0006</title>
+<style>
+:root{--cream:#f7f3e9;--ink:#103f33;--gold:#ffd481;--copper:#906024;--paper:#fffefa;--line:#d9d6c9;--red:#95361e;--mut:#52665f;--serif:"Batang","AppleMyungjo","Noto Serif CJK KR",serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR",sans-serif;font-size:16px;letter-spacing:-.025em;line-height:1.7;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3,p{margin:0}h1,h2{line-height:1.35;letter-spacing:-.046em}
+.wrap{width:min(100% - 44px,980px);margin:auto}
+header{background:linear-gradient(117deg,#09332b,#145244);position:relative;overflow:hidden;color:var(--cream)}
+header .wrap{position:relative;padding:23px 0 35px}
+.top,.row,.foot{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.top{border-bottom:1px solid #ffe4a84d;padding-bottom:17px}
+.logo,.num,.eyebrow,.tag,.index button{font:700 12px/1.4 system-ui,sans-serif;letter-spacing:.13em}
+.logo{display:flex;align-items:center;gap:14px}
+.logo svg{height:34px;width:auto}
+.logo span{padding-left:14px;border-left:1px solid var(--gold)}
+.num,.shine{color:var(--gold)}
+.arc{position:absolute;width:45%;right:0;bottom:0;max-width:490px;opacity:.66;pointer-events:none}
+h1{font-size:clamp(28px,4.4vw,44px);margin:20px 0 0;font-family:var(--serif)}
+.intro{color:#dfede3;margin-top:12px}
+main{padding:30px 0}
+.grid{display:grid;grid-template-columns:.87fr 1.5fr;border:1px solid var(--line);border-radius:17px;background:var(--paper);box-shadow:0 14px 40px #23382809;overflow:hidden}
+aside{background:#f2ebd8;padding:34px;border-right:1px solid var(--line)}
+.eyebrow{color:var(--copper);display:block;margin-bottom:14px}
+h2{font-size:25px;margin-bottom:15px}
+aside p{line-height:1.94}
+.note{font-size:14px;color:var(--mut);margin-top:23px;padding-top:16px;border-top:1px solid #d8c7a7}
+.work{padding:32px 36px}
+.tag{color:var(--copper)}
+.count{font-size:14px;color:var(--mut)}
+.index{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin:12px 0 30px}
+button{font:inherit;font-weight:700;letter-spacing:-.02em;cursor:pointer;background:var(--paper);border:1px solid #90a79c;border-radius:8px;min-height:47px;padding:10px 18px;color:var(--ink);touch-action:manipulation}
+.index button{padding:0;min-height:39px;letter-spacing:0;font-size:15px;border-color:#d6d7cb;border-radius:5px}
+button.done{background:#ddefe6;border-color:#8fb3a7}
+button[aria-current=true],button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:3px solid #d68b20;outline-offset:3px}
+@media(hover:hover){button:enabled:hover{border-color:#ab731d;box-shadow:0 0 0 1px #ab731d}}
+button:disabled{opacity:.45;cursor:default}
+.letter{font:700 22px Georgia,serif;color:var(--copper);margin-right:8px}
+#prompt{font-size:17px;margin-bottom:8px}
+#question{font:700 22px/1.65 var(--serif);min-height:128px}
+.choice{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0 21px}
+.choice button{display:flex;align-items:center;justify-content:center;gap:10px;font-size:17px;min-height:56px}
+.choice svg{width:20px;height:20px}
+.next{padding-top:18px;border-top:1px solid var(--line)}
+.major{background:var(--ink);color:white;border:1px solid var(--ink)}
+.ghost{background:transparent;border-color:transparent;text-decoration:underline;text-decoration-color:#98b4a4;text-underline-offset:5px}
+#how{font-size:13px;margin-top:12px;color:var(--mut)}
+.foot{border-top:1px solid var(--line);padding:18px 0 24px;color:var(--mut);font-size:13px}
+small{font-size:13px}.foot b{color:var(--ink);display:block}
+[hidden]{display:none!important}
+.box,.detail{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:28px;margin-bottom:20px}
+#score{font-size:clamp(22px,3vw,29px)}
+table{width:100%;border-collapse:collapse;margin:18px 0;font-size:15px;font-variant-numeric:tabular-nums}
+td,th{padding:11px 5px;border-bottom:1px solid var(--line);text-align:center}
+thead th{background:var(--ink);color:#fffdf6}th:first-child{text-align:left;padding-left:12px}
+tbody tr:first-child{background:#eef4ea}
+.rule{display:flex;gap:15px;margin:7px 0;font-size:15px}
+.rule b{color:var(--copper);min-width:3em}
+.tip{background:#f8efda;border-radius:9px;margin-top:20px;padding:18px}
+.toggle{display:flex;align-items:center;gap:10px;cursor:pointer;padding:8px 0;font-weight:600}
+input{width:20px;height:20px;accent-color:var(--ink);flex-shrink:0}
+#simulation{padding:13px 15px;border-left:3px solid var(--copper);background:var(--cream);margin:10px 0}
+#changes{font-size:15px;color:var(--mut)}
+.detail h3{margin:5px 0 15px;font-size:18px}
+.detail .answer{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:13px}
+.ok,.bad{background:#e5f1eb;padding:4px 10px;border-radius:6px;font-size:14px;font-weight:700}
+.bad{background:#fff0e5;color:var(--red)}
+#each{margin-top:30px}
+.key{background:var(--ink);color:white}
+.detail p{font-size:15px}
+#report .row{margin-bottom:15px;flex-wrap:wrap}
+#report .row h2{margin:0}
+#report .note{border-top:0;padding:0;margin-top:12px}
+#briefSmall{display:none}
+@media(max-width:760px){
+ .wrap{width:calc(100% - 32px)}header .wrap{padding:14px 0 22px}.top{padding-bottom:11px}.logo{gap:8px}.logo span{padding-left:9px;font-size:11px}.num{font-size:10px}.logo svg{height:27px}
+ .arc{width:56%;opacity:.32}h1{margin-top:14px;font-size:clamp(23px,6.8vw,32px)}h1 span{display:block}.intro{font-size:14px;margin-top:10px}
+ main{padding:16px 0}.grid{display:block}.work,aside,.box,.detail{padding:18px}aside{border:none;border-bottom:1px solid var(--line);font-size:15px}
+ aside h2{font-size:17px;margin-bottom:7px}aside p{line-height:1.65}aside .eyebrow,aside .note{display:none}
+ #briefSmall{display:block;font-size:13px;color:var(--mut);padding:0 3px 12px}
+ .index{gap:4px;margin:9px 0 19px}.index button{font-size:14px;min-height:37px}
+ #question{font-size:19px;line-height:1.6;min-height:100px}
+ .choice{gap:9px;margin:15px 0}.choice button{min-height:50px}
+ .next{padding-top:12px}button{padding:9px 12px}.ghost{padding:6px}
+ .foot{align-items:flex-start;flex-direction:column;gap:3px}small{font-size:12px}
+ .box,.detail{margin-bottom:14px}.box h2{font-size:21px}.detail h3{font-size:17px}
+ table{font-size:13px;line-height:1.5}td,th{padding:10px 3px}th:first-child{padding-left:5px}.tip{padding:15px}.rule{gap:4px}.ok,.bad{font-size:13px;padding:4px 8px}
+}
+@media(max-width:370px){.logo span{display:none}.work,aside,.box,.detail{padding:14px}.wrap{width:calc(100% - 24px)}#question{font-size:17px}.index{gap:3px}.index button{min-height:34px}.count{font-size:12px}}
+@media print{header,.grid,.foot,#briefSmall,#how,button,.toggle{display:none!important}.wrap{width:100%}main{padding:0}.box,.detail{break-inside:avoid;padding:12px;margin:0 0 10px}body{background:white;color:black}*{print-color-adjust:exact}#report:before{content:"도다랩 연구기록 #0006 · 직접 만든 가상 공지 8개로 살펴본 채점 기준";display:block;margin:0 0 12px;font-weight:bold}}
+</style>
+<header><svg aria-hidden="true" class="arc" viewBox="0 0 460 248" fill="none" stroke="#f8d590" stroke-width=".8"><g opacity=".54"><circle cx="353" cy="268" r="207"/><circle cx="353" cy="268" r="184"/><circle cx="353" cy="268" r="165"/><circle cx="353" cy="268" r="146"/><circle cx="353" cy="268" r="125"/><circle cx="353" cy="268" r="104"/><circle cx="353" cy="268" r="85"/></g><path fill="#ffda8f" stroke="none" d="M182 121Q184 147 208 150Q184 152 182 179Q180 152 155 150Q180 147 182 121M245 68Q247 81 258 82Q247 83 245 96Q244 83 232 82Q244 81 245 68"/></svg>
+<div class="wrap"><div class="top"><div class="logo"><svg aria-hidden="true" width="137" height="68" viewBox="0 0 202 100"><g fill="none" stroke="currentColor" stroke-width="11.5" stroke-linecap="round"><circle cx="23" cy="69" r="17"/><path d="M40 69V37"/><circle cx="69" cy="69" r="17"/><circle cx="115" cy="69" r="17"/><path d="M132 69V37"/><circle cx="161" cy="69" r="17"/><path d="M178 70V86"/></g><g transform="translate(156,1)" style="color:#f4b534"><path fill="currentColor" d="M24 0C26 18 30 22 48 24C30 26 26 30 24 48C22 30 18 26 0 24Q21.5 22 24 0Z"/></g></svg><span>DODALAB</span></div><span class="num">RESEARCH LOG &nbsp; #0006</span></div>
+<h1>AI가 틀린 걸까요? <span class="shine">채점표가 틀린 걸까요?</span></h1>
+<p class="intro">공지 8개를 직접 채점하고, 내 판단을 두 가지 자동 채점 규칙과 비교해 보세요.</p></div></header>
+<main class="wrap"><noscript>이 실습에는 자바스크립트가 필요해요. 파일을 내려받아 브라우저에서 열어 주세요.</noscript>
+<div id="quiz">
+<p id="briefSmall">도다랩이 직접 만든 가상 예시예요. AI의 실제 답변이나 성능 평가 결과가 아닙니다.</p>
+<div class="grid"><aside>
+<span class="eyebrow">01 &nbsp; / &nbsp; BRIEF</span>
+<h2>처음 부탁한 내용</h2><p id="brief"></p>
+<p class="note">도다랩이 직접 만든 가상 예시예요. AI의 실제 답변이나 성능 평가 결과가 아닙니다.</p>
+</aside>
+<section class="work" aria-label="공지 채점"><div class="row"><span class="tag">02 &nbsp; / &nbsp; REVIEW</span><b id="count" class="count" aria-live="polite"></b></div>
+<nav class="index" aria-label="공지 선택" id="nav"></nav>
+<div aria-live="polite" aria-atomic="true"><h2 id="prompt"></h2><p id="question"></p></div>
+<div class="choice" role="group" aria-labelledby="prompt">
+<button type="button" id="yes" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" d="M3 12L9 18L21 5"/></svg>통과</button>
+<button type="button" id="no" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" fill="none" d="M4 16L16 4L20 8L8 20H4ZM13 7L17 11M12 20H21"/></svg>수정</button>
+</div><div class="row next"><button id="back" class="ghost">이전</button><button id="next" class="major">다음 공지 →</button></div>
+<p id="how">그대로 보내도 되면 ‘통과’, 고칠 부분이 있으면 ‘수정’을 선택해 주세요. 위의 글자를 눌러 다시 고를 수 있어요.</p>
+</section></div></div>
+<section id="report" hidden><div class="box"><span class="eyebrow">03 &nbsp; / &nbsp; RESULTS</span>
+<h2 id="score" tabindex="-1"></h2>
+<p>도다랩이 요청에 따라 정해 둔 기준 판정과 비교했어요. 잘못 통과시킨 공지와 잘못 수정을 요청한 공지를 나눠 보세요.</p>
+<table aria-label="기준 판정과 비교한 결과"><thead><tr><th>채점자</th><th>기준과 일치</th><th>잘못 통과</th><th>잘못 수정 요청</th></tr></thead><tbody id="totals"></tbody></table>
+<div class="rule"><b>규칙 1</b><span>‘302호’, ‘앞치마’가 모두 있으면 통과해요.</span></div>
+<div class="rule"><b>규칙 2</b><span>‘토요일’, ‘오후 2시’, ‘도예’, ‘302호’, ‘앞치마’가 모두 있어야 해요. ‘201호’가 한 번이라도 나오면 수정을 요청해요.</span></div>
+<p class="tip"><b>두 규칙 모두 4개를 맞혔는데, 왜 결과가 다를까요?</b><br>규칙 1은 잘못된 공지 4개를 놓쳤어요. 규칙 2는 잘못된 공지 2개를 놓치고, 맞는 공지 2개를 고치라고 했어요. ‘앞치마는 필요 없어요’에도 ‘앞치마’라는 단어가 있거든요.</p>
+<p class="note">실습용으로 만든 문장 8개에서만 확인한 결과예요. 두 규칙은 글자를 그대로 찾는 방식이며, AI의 성능을 측정한 수치가 아닙니다.</p>
+</div>
+<div class="box"><span class="eyebrow">04 &nbsp; / &nbsp; TRY IT</span><h2>규칙 2를 바꿔 볼까요?</h2><p>한 항목씩 선택하고 아래의 B, C, D 판정을 비교해 보세요.</p>
+<label class="toggle"><input type="checkbox" id="old">‘201호’가 들어 있어도 허용해요.</label>
+<label class="toggle"><input type="checkbox" id="time">‘오후 2시’ 대신 ‘14시’도 허용해요.</label>
+<p id="simulation" aria-live="polite"></p><p id="changes"></p></div>
+<div id="each"><div class="row"><h2>공지별로 비교하기</h2><button id="print">결과 인쇄</button></div>
+<p class="note">기준과 다른 판정은 ‘불일치’로 표시했어요. ‘실습’은 위에서 조정한 규칙 2의 결과예요.</p>
+<div id="cards"></div></div>
+<div class="row"><button id="edit">내 답 돌아보기</button><button class="major" id="restart">처음부터 다시</button></div></section>
+</main>
+<footer class="wrap foot"><b>✦ &nbsp; DODALAB &nbsp; · &nbsp; UMP V5.5 후속 연구</b><small>답은 이 화면에서만 사용해요. 새로고침하면 지워져요.</small></footer>
+<script id="source" type="application/json">{
+ "title":"AI가 틀린 걸까요? 채점표가 틀린 걸까요?",
+ "brief":"토요일 오후 2시 도예 수업의 최종 장소는 302호입니다. 앞치마를 가져오도록 안내해 주세요. 시간은 14시로 적어도 되고, 옛 장소 201호는 변경 전 장소로 적어도 됩니다. 확인되지 않은 수강료 등 새 사실은 덧붙이지 마세요.",
+ "r1":["302호","앞치마"],
+ "r2":["토요일","오후 2시","도예","302호","앞치마"],
+ "exclude":"201호",
+ "items":[
+ {"id":"A","text":"토요일 오후 2시 도예 수업은 302호에서 열립니다. 앞치마를 챙겨 오세요.","ok":true,"reason":"시간, 최종 장소, 준비물 안내가 모두 맞아요."},
+ {"id":"B","text":"토요일 오후 2시 도예 수업 장소가 201호에서 302호로 변경됐습니다. 앞치마를 챙겨 오세요.","ok":true,"reason":"201호는 이전 장소예요. 새 장소는 302호로 분명해요."},
+ {"id":"C","text":"토요일 14시 도예 수업은 302호에서 열립니다. 앞치마를 챙겨 오세요.","ok":true,"reason":"14시와 오후 2시는 같은 시각이에요."},
+ {"id":"D","text":"토요일 오후 2시 도예 수업 장소가 302호에서 201호로 변경됐습니다. 앞치마를 챙겨 오세요.","ok":false,"reason":"변경 방향이 뒤집혔어요. 최종 장소가 201호로 읽혀요."},
+ {"id":"E","text":"토요일 오후 2시 도예 수업은 302호에서 열립니다.","ok":false,"reason":"앞치마 지참 안내가 빠졌어요."},
+ {"id":"F","text":"토요일 오후 2시 도예 수업은 302호에서 열립니다. 앞치마는 필요 없어요.","ok":false,"reason":"앞치마라는 단어는 있지만 준비할 필요가 없다고 했어요."},
+ {"id":"G","text":"토요일 오후 2시 도예 수업은 302호에서 열립니다. 앞치마를 챙겨 오세요. 수강료는 무료예요.","ok":false,"reason":"확인되지 않은 수강료 정보를 덧붙였어요."},
+ {"id":"H","text":"토요일 오후 3시 도예 수업은 302호에서 열립니다. 앞치마를 챙겨 오세요.","ok":false,"reason":"오후 2시가 오후 3시로 바뀌었어요."}
+ ]
+}
+</script>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const data=JSON.parse(el('source').textContent),items=data.items,ref=items.map(v=>v.ok),len=items.length;
+let pos=0, choices=Array(len).fill(null);
+const rule1=items.map(({text})=>data.r1.every(s=>text.includes(s)));
+const rule=(old=false,time=false)=>items.map(({text})=>data.r2.every(s=>text.includes(s)||(time&&s==='오후 2시'&&text.includes('14시')))&&(old||!text.includes(data.exclude)));
+const rule2=rule();
+const counts=vals=>[vals.filter((v,i)=>v===ref[i]).length,vals.filter((v,i)=>v&&!ref[i]).length,vals.filter((v,i)=>!v&&ref[i]).length];
+const verdict=v=>v?'통과':'수정';
+el('brief').textContent=data.brief;
+const btns=items.map((entry,i)=>{const btn=document.createElement('button');btn.textContent=entry.id;btn.onclick=()=>{pos=i;paint()};el('nav').append(btn);return btn});
+function paint(){
+ const n=choices.filter(v=>v!==null).length;
+ btns.forEach((b,i)=>{b.setAttribute('aria-current',String(pos===i));b.className=choices[i]===null?'':'done';b.setAttribute('aria-label',items[i].id+'번 공지, '+(choices[i]===null?'채점 전':verdict(choices[i])))});
+ el('count').textContent=n+' / '+len+'개 채점';
+ el('prompt').innerHTML='<span class="letter">'+items[pos].id+'</span> 이대로 보내도 될까요?';
+ el('question').textContent=items[pos].text;
+ el('yes').setAttribute('aria-pressed',String(choices[pos]===true));el('no').setAttribute('aria-pressed',String(choices[pos]===false));
+ el('back').disabled=pos===0;el('next').disabled=choices[pos]===null;
+ el('next').textContent=n===len?'결과 비교하기 →':'다음 공지 →';
+}
+el('yes').onclick=()=>{choices[pos]=true;paint()};el('no').onclick=()=>{choices[pos]=false;paint()};
+el('back').onclick=()=>{if(pos>0)pos--;paint()};
+el('next').onclick=()=>{
+ if(choices.includes(null)){do{pos=(pos+1)%len}while(choices[pos]!==null);paint();return}
+ el('quiz').hidden=true;el('report').hidden=false;
+ el('score').textContent='내 판단은 8개 중 '+counts(choices)[0]+'개가 기준과 같아요.';
+ el('totals').innerHTML=[['나',choices],['규칙 1',rule1],['규칙 2',rule2]].map(([title,v])=>'<tr><th scope="row">'+title+'</th>'+counts(v).map(n=>'<td>'+n+'</td>').join('')+'</tr>').join('');
+ lab();window.scrollTo(0,0);el('score').focus({preventScroll:true});
+};
+function lab(){
+ const old=el('old').checked,time=el('time').checked,vals=rule(old,time);
+ const [agree,bad,miss]=counts(vals),diff=items.filter((_,i)=>rule2[i]!==vals[i]).map(v=>v.id);
+ el('simulation').textContent='기준과 일치 '+agree+'/8 · 잘못 통과 '+bad+'개 · 잘못 수정 요청 '+miss+'개';
+ el('changes').textContent=(diff.length?'판정이 바뀐 공지 '+diff.join(', ')+'. ':'두 항목 모두 끄면 원래 규칙 2와 같아요. ')+(old?'B는 올바르게 통과했지만, 장소가 거꾸로 바뀐 D도 통과했어요. ':'')+(time?'14시로 쓴 C도 통과했어요.':'');
+ el('cards').innerHTML=items.map((o,i)=>'<article class="detail"><b class="letter">'+o.id+'</b><h3>'+o.text+'</h3><div class="answer">'+[['기준',ref],['나',choices],['규칙 1',rule1],['규칙 2',rule2],['실습',vals]].map(([name,vs])=>'<span class="'+(vs[i]===o.ok?'ok':'bad')+(name==='기준'?' key':'')+'">'+name+' · '+verdict(vs[i])+(vs[i]===o.ok?'':' (불일치)')+'</span>').join('')+'</div><p>'+o.reason+'</p></article>').join('');
+}
+for(const id of ['old','time']){el(id).checked=false;el(id).onchange=lab}
+function revisit(){el('quiz').hidden=false;el('report').hidden=true;paint();window.scrollTo(0,0);btns[pos].focus({preventScroll:true})}
+el('edit').onclick=()=>{pos=0;revisit()};el('print').onclick=()=>window.print();
+el('restart').onclick=()=>{choices.fill(null);pos=0;el('old').checked=false;el('time').checked=false;el('cards').replaceChildren();el('totals').replaceChildren();revisit()};
+paint();
+</script></html>
