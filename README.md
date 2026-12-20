@@ -14,14 +14,21 @@ Independent AI, software and automation research lab.
 
 ## 최신 연구 / Latest Research
 
+[Research Log #0007 — “마감일도 넣어 주세요” AI가 빠뜨린 걸까요? — UMP V5.5 후속 연구](UMP/research/0007-ump-v55-followup-requests.md)
+
+첫 답도, 다시 한 부탁도 똑같은데 한쪽만 ‘조건 누락’으로 기록했어요. 가상 책방 공지 다섯 건을 직접 분류해 보고, 처음 요청과 당시 자료를 함께 읽은 AI의 판정이 어떤 세 사례에서 달라졌는지 살펴보세요.
+
+- [직접 분류하기 HTML](UMP/resources/0007/DODALAB_0007_Followup_Lab.html) · [실습지 PDF](UMP/resources/0007/DODALAB_0007_Followup_Note.pdf) · [검토 메모 TXT](UMP/resources/0007/DODALAB_0007_Followup_Note.txt) · [판정과 근거 CSV](UMP/resources/0007/DODALAB_0007_Followup_Results.csv)
+- HTML 실습판은 파일을 내려받아 브라우저에서 열어 주세요.
+
+## 이전 연구 / Previous Research
+
 [Research Log #0006 — AI가 틀린 걸까요? 채점표가 틀린 걸까요? — UMP V5.5 후속 연구](UMP/research/0006-ump-v55-scoring-review.md)
 
 도예 수업 공지 여덟 편을 두 가지 규칙으로 채점해 봤어요. 두 규칙 모두 제 기준과 네 번 일치했는데, 제대로 쓴 공지에 수정을 요구한 횟수는 달랐어요. 가상 공지를 직접 채점하면서 어떤 차이가 생기는지 확인해 보세요.
 
 - [실습판 HTML](UMP/resources/0006/DODALAB_0006_Scoring_Lab.html) · [인쇄용 PDF](UMP/resources/0006/DODALAB_0006_Scoring_Note.pdf) · [검토 질문 TXT](UMP/resources/0006/DODALAB_0006_Scoring_Note.txt) · [판정 결과 CSV](UMP/resources/0006/DODALAB_0006_Scoring_Results.csv)
 - HTML 실습판은 파일을 내려받아 브라우저에서 열어 주세요.
-
-## 이전 연구 / Previous Research
 
 [Research Log #0005 — AI한테 왜 자꾸 같은 말을 할까? UMP V5.5로 가는 길](UMP/research/0005-ump-v55-resuming-work.md)
 
