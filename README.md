@@ -14,14 +14,21 @@ Independent AI, software and automation research lab.
 
 ## 최신 연구 / Latest Research
 
+[Research Log #0008 — “30부 더” AI는 언제 되물어야 할까요?](UMP/research/0008-ump-when-to-ask.md)
+
+소식지 30부를 더 인쇄할 때 기존 주문 수량은 언제 필요할까요? 가상 인쇄 업무 여섯 건에서 AI가 처음 건넨 답을 살펴보고, 두 요청에 같은 한 문장을 덧붙여 봤어요. 파일을 고쳐 달라고 한 뒤에는 인쇄대장에 실제로 저장된 수량도 확인했어요.
+
+- [실습판과 수량 계산기 HTML](UMP/resources/0008/DODALAB_0008_Clarify_Lab.html) · [실습지 PDF](UMP/resources/0008/DODALAB_0008_Clarify_Note.pdf) · [복사용 요청문 TXT](UMP/resources/0008/DODALAB_0008_Clarify_Note.txt) · [첫 답과 재시도 기록 CSV](UMP/resources/0008/DODALAB_0008_Clarify_Results.csv)
+- HTML 실습판은 내려받은 뒤 브라우저에서 열어 주세요.
+
+## 이전 연구 / Previous Research
+
 [Research Log #0007 — “마감일도 넣어 주세요” AI가 빠뜨린 걸까요? — UMP V5.5 후속 연구](UMP/research/0007-ump-v55-followup-requests.md)
 
 첫 답도, 다시 한 부탁도 똑같은데 한쪽만 ‘조건 누락’으로 기록했어요. 가상 책방 공지 다섯 건을 직접 분류해 보고, 처음 요청과 당시 자료를 함께 읽은 AI의 판정이 어떤 세 사례에서 달라졌는지 살펴보세요.
 
 - [직접 분류하기 HTML](UMP/resources/0007/DODALAB_0007_Followup_Lab.html) · [실습지 PDF](UMP/resources/0007/DODALAB_0007_Followup_Note.pdf) · [검토 메모 TXT](UMP/resources/0007/DODALAB_0007_Followup_Note.txt) · [판정과 근거 CSV](UMP/resources/0007/DODALAB_0007_Followup_Results.csv)
 - HTML 실습판은 파일을 내려받아 브라우저에서 열어 주세요.
-
-## 이전 연구 / Previous Research
 
 [Research Log #0006 — AI가 틀린 걸까요? 채점표가 틀린 걸까요? — UMP V5.5 후속 연구](UMP/research/0006-ump-v55-scoring-review.md)
 
