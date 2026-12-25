@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>크리스마스 카드 공방 · DODALAB #0010</title>
+<style>
+:root{--ink:#103c31;--muted:#486159;--foil:#85511c;--line:#d9d6c6;--ivory:#fffdf6;--slab:"AppleMyungjo","Batang","Noto Serif CJK KR",serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:linear-gradient(110deg,#f5f0e4,#faf7ed 55%,#f1f1e6);color:var(--ink);font:16px/1.6 "Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR",sans-serif;letter-spacing:-.025em;word-break:keep-all;overflow-wrap:anywhere}
+header{background:#0c332a;color:#fff9e7}
+.top,.brand,.row,.themes,.examples{display:flex;align-items:center;gap:10px}
+.top,.row{justify-content:space-between}
+.wrap{width:min(1080px,calc(100% - 48px));margin:auto}
+.top{padding:14px 0;font:bold 12px/1.6 system-ui,sans-serif;letter-spacing:.14em}
+.top>span{color:#efce88}
+.brand svg{width:68px;height:36px}
+.brand span{padding-left:13px;border-left:1px solid #c49d52}
+main{padding-bottom:22px}
+h1,h2,p{margin:0}
+.intro{text-align:center;padding:27px 0 24px}
+.intro span,.legend{font:700 12px/1.45 system-ui,sans-serif;letter-spacing:.14em;color:var(--foil)}
+h1{font:700 clamp(26px,4vw,40px)/1.45 var(--slab);letter-spacing:-.065em;margin:4px 0 6px}
+.intro p{color:var(--muted)}
+.layout{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);align-items:start;gap:34px}
+.preview{position:sticky;top:14px;min-width:0;scroll-margin-top:8px}
+.sleeve{border-radius:19px;padding:27px max(26px,6%);background:radial-gradient(ellipse at 50% 35%,#f0eedb,#e1d9c4 85%);box-shadow:0 1px 3px #44301916 inset;overflow:hidden}
+canvas{display:block;width:100%;max-width:440px;height:auto;aspect-ratio:4/5;margin:auto;box-shadow:0 2px 4px #33211028,0 16px 26px -7px #281b1252}
+.preview .row{flex-wrap:wrap;margin:10px 3px;font-size:14px;color:var(--muted)}
+.panel{background:var(--ivory);border:1px solid #dfd8c9;border-radius:19px;padding:23px 27px;box-shadow:0 4px 13px #222f2105;min-width:0}
+h2{font-size:18px;letter-spacing:-.055em}
+h2 span{margin-right:9px;font:italic 20px Georgia,serif;color:var(--foil)}
+hr{border:0;border-top:1px solid var(--line);margin:19px 0}
+button,input,textarea{font:inherit;letter-spacing:inherit;color:inherit;min-width:0}
+button{border-radius:9px;border:1px solid #bfc8bb;background:transparent;padding:8px 11px;font-size:15px;font-weight:600;cursor:pointer}
+button:disabled{cursor:default;opacity:.55}
+:focus-visible{outline:3px solid #bb751a;outline-offset:3px}
+@media(hover:hover){button:enabled:hover{border-color:#744519;box-shadow:0 0 0 1px #744519}}
+.themes,.examples{margin-top:11px;gap:7px}
+.themes button,.examples button{flex:1;padding:10px 3px}
+.themes button{display:grid;justify-items:center;gap:7px}
+.themes i{width:68%;border-radius:4px;display:block;height:19px;color:var(--sun);background:var(--sky);font:14px/19px Georgia,serif;box-shadow:inset 0 0 0 1px #7053351c}
+.themes button[aria-pressed=true]{background:#ebefe5;box-shadow:inset 0 0 0 1px var(--ink);border-color:var(--ink)}
+.examples button{background:#f4efe1;color:#5c3b1b;border:none}
+.names{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:block;font-weight:650;font-size:15px;margin-top:13px}
+input,textarea{display:block;font-size:16px;padding:10px 12px;border-radius:8px;border:1px solid #bdc8b9;background:#fff;width:100%;line-height:1.55;font-weight:400;margin-top:6px;word-break:normal}
+textarea{resize:vertical;min-height:102px}
+.small{font-size:13px;color:var(--muted);line-height:1.55}
+.note{margin-top:7px}
+#feedback{margin:4px 0 14px}
+#feedback.warn{font-weight:700;color:#96241d}
+#save{padding:13px;color:#fff9e7;background:var(--ink);font-size:17px;border:none;width:100%}
+#save svg{vertical-align:-5px;margin-right:10px}
+.foot{text-align:center;margin:12px auto 0;max-width:36em}
+#saved{margin-top:13px}
+#image{display:block;width:72%;max-width:310px;height:auto;margin:8px auto;border:1px solid var(--line)}
+.shortcut{display:none}
+footer{padding:18px 0;border-top:1px solid var(--line);color:var(--muted);font-size:13px;text-align:center}
+@media(max-width:880px){.layout{gap:18px}.panel{padding:17px}.wrap{width:calc(100% - 30px)}.sleeve{padding:20px}.themes button{font-size:14px}}
+@media(max-width:730px){
+.layout{grid-template-columns:minmax(0,1fr);gap:4px}.preview{position:static}.wrap{max-width:520px}
+.sleeve{padding:18px}canvas{max-width:min(345px,40svh)}.top{font-size:11px;padding:10px 0}.intro{padding:15px 0 17px}.intro p{font-size:14px}.intro span{font-size:10px}.preview .row{font-size:13px}.shortcut{display:inline-block;font-size:13px;padding:6px 8px}.panel{padding:17px 15px}
+}
+@media(max-width:380px){.wrap{width:calc(100% - 20px)}.brand{gap:6px}.brand svg{width:52px}.brand span{padding-left:6px}.top{font-size:10px}.panel{padding:14px 10px}.themes button,.examples button{font-size:13px}.names{gap:7px}.themes,.examples{gap:4px}}
+</style>
+</head>
+<body>
+<header><div class="top wrap"><div class="brand"><svg aria-hidden="true" width="137" height="68" viewBox="0 0 202 100"><g fill="none" stroke="currentColor" stroke-width="11.5" stroke-linecap="round"><circle cx="23" cy="69" r="17"/><path d="M40 69V37"/><circle cx="69" cy="69" r="17"/><circle cx="115" cy="69" r="17"/><path d="M132 69V37"/><circle cx="161" cy="69" r="17"/><path d="M178 70V86"/></g><g transform="translate(156,1)" style="color:#f4b534"><path fill="#eeb02d" d="M24 0C26 18 30 22 48 24C30 26 26 30 24 48C22 30 18 26 0 24Q21.5 22 24 0Z"/></g></svg><span>DODALAB</span></div><span>GIFT &nbsp; / &nbsp; #0010</span></div></header>
+<main class="wrap">
+<div class="intro"><span>✦ &nbsp; A CHRISTMAS GIFT &nbsp; ✦</span><h1>크리스마스 카드 공방</h1><p>올해 고마웠던 한 사람에게 짧은 안부를 전해 보세요.</p></div>
+<noscript>카드를 만들려면 자바스크립트가 지원되는 브라우저에서 이 파일을 열어 주세요.</noscript>
+<div class="layout">
+<section class="preview" id="preview" aria-label="카드 미리보기">
+<div class="sleeve"><canvas id="card" role="img" width="1080" height="1350" aria-label="크리스마스 카드"></canvas></div>
+<div class="row"><b id="selected">초록 트리</b><span>1080 × 1350 px · PNG</span></div>
+</section>
+<section class="panel" aria-label="카드 꾸미기">
+<h2 id="styleTitle"><span>01</span>카드 고르기</h2>
+<div class="themes" role="group" aria-labelledby="styleTitle">
+<button id="theme0" aria-pressed="true"><i aria-hidden="true" style="--sky:#104634;--sun:#f7ce88">✦</i>초록 트리</button>
+<button id="theme1" aria-pressed="false"><i aria-hidden="true" style="--sky:#f5e3be;--sun:#925322">✦</i>겨울 우편</button>
+<button id="theme2" aria-pressed="false"><i aria-hidden="true" style="--sky:#76263b;--sun:#ffe7b4">✦</i>눈 내린 책방</button>
+</div>
+<hr>
+<div class="row"><h2 id="noteTitle"><span>02</span>마음 적기</h2><button class="shortcut" id="jump">미리보기 ↑</button></div>
+<p class="small note">예시를 고르면 편지 내용이 바뀌어요. 이름은 비워도 좋아요.</p>
+<div class="examples" role="group" aria-label="예시 문구"><button id="sample0">친구에게</button><button id="sample1">동료에게</button><button id="sample2">감사 인사</button></div>
+<div class="names">
+<label>받는 이<input type="text" id="to" placeholder="예) 지우에게" maxlength="36" autocomplete="off"></label>
+<label>보내는 이<input type="text" id="from" placeholder="예) 도다 드림" maxlength="36" autocomplete="off"></label>
+</div>
+<label for="note">편지 내용</label>
+<textarea id="note" rows="3" maxlength="280" placeholder="전하고 싶은 말을 적어 주세요." autocomplete="off" aria-describedby="feedback"></textarea>
+<p class="small" role="status" id="feedback"></p>
+<button id="save" disabled><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"/></svg>카드 이미지 저장</button>
+<p class="small foot">입력한 내용은 이 화면에서만 사용해요.<br>창을 닫거나 새로고침하기 전에 카드를 저장해 주세요.</p>
+<div id="saved" hidden>
+<p class="small" role="status" id="saveInfo"></p>
+<img id="image" alt="저장용 크리스마스 카드">
+</div>
+</section>
+</div>
+</main>
+<footer class="wrap">DODALAB · RESEARCH LOG #0010 &nbsp; / &nbsp; 크리스마스 선물</footer>
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const paper=$('card'),ctx=paper.getContext('2d');
+const W=1080,H=1350,pi=Math.PI,tau=2*pi;
+const ss='"Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR","Noto Sans CJK JP",sans-serif';
+const sr='"AppleMyungjo","Batang","Noto Serif CJK KR","Noto Serif CJK JP",serif';
+const roman='Georgia,"Times New Roman","Liberation Serif",serif';
+const themes=['초록 트리','겨울 우편','눈 내린 책방'];
+const notes=[
+'별일 없는 날에도 나를 웃게 해 줘서\n참 고마워. 올겨울엔 우리,\n따뜻한 차 한 잔 앞에 두고\n밀린 이야기 실컷 나누자.',
+'바쁜 날마다 먼저 건네주신\n한마디가 참 든든했습니다.\n이번 연휴만큼은 편안하고\n따뜻하게 보내세요.',
+'올해 제게 건네주신 다정한 마음을\n오래 기억하겠습니다.\n따뜻한 성탄 보내시고\n새해에도 평안하시길 바랍니다.'
+];
+let theme=0,seed=1;
+const art=document.createElement('canvas');art.width=W;art.height=H;
+const c=art.getContext('2d');
+function random(){seed=seed*16807%2147483647;return seed/2147483647}
+function rect(x,y,w,h,color){c.fillStyle=color;c.fillRect(x,y,w,h)}
+function edge(x,y,w,h,color,size=2){c.strokeStyle=color;c.lineWidth=size;c.strokeRect(x,y,w,h)}
+function dot(x,y,r,color){c.fillStyle=color;c.beginPath();c.arc(x,y,r,0,tau);c.fill()}
+function path(points,fill,stroke,width=2,close=true){
+ c.beginPath();points.forEach((p,i)=>p.length===6?c.bezierCurveTo(...p):p.length===4?c.quadraticCurveTo(...p):i?c.lineTo(...p):c.moveTo(...p));
+ if(close)c.closePath();if(fill){c.fillStyle=fill;c.fill()}if(stroke){c.strokeStyle=stroke;c.lineWidth=width;c.stroke()}
+}
+function line(a,b,x,y,color,width=2){path([[a,b],[x,y]],null,color,width,false)}
+function star(x,y,r,color,n=4,inner=.21){
+ const pts=[];
+ for(let i=0;i<2*n;i++){const a=pi*i/n-pi/2,k=r*(i%2?inner:1);pts.push([x+k*Math.cos(a),y+k*Math.sin(a)])}
+ path(pts,color)
+}
+function light(x,y,r,color){const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,color);g.addColorStop(1,color.slice(0,7)+'00');dot(x,y,r,g)}
+function gradient(x,y,w,h,...cols){
+ const g=c.createLinearGradient(x,y,w,h);cols.forEach((co,i)=>g.addColorStop(i/(cols.length-1),co));return g
+}
+function letters(text,y,size,co,max=890){
+ c.font='italic '+size+'px '+roman;c.textAlign='center';c.textBaseline='middle';c.fillStyle=co;c.fillText(text,W/2,y,max)
+}
+function divider(y,color){
+ line(291,y,484,y,color,1.8);line(596,y,789,y,color,1.8);
+ star(540,y,21,color);dot(507,y,4,color);dot(573,y,4,color)
+}
+function branch(x,y,len,angle,pal){
+ c.save();c.translate(x,y);c.rotate(angle);
+ const stem='#b28441',leaf=pal[0],mid=pal[1];
+ line(0,0,len,0,stem,3.3);
+ for(let i=0;i<8;i++){
+  const xx=i*len/9;
+  for(const s of [-1,1]){
+   const a=(.69-.38*i/8)*s+random()*.08;
+   c.save();c.translate(xx,0);c.rotate(a);
+   const l=len*(.29-.15*i/8);
+   path([[0,0],[l*.45,-16,l,0],[l*.4,17,0,0]],(i+(s+1)/2)%2?leaf:mid);
+   line(0,0,l*.74,0,'#f0cf8266',1.2);c.restore()
+  }
+ }
+ for(const [tx,ty] of [[.28,-15],[.35,3],[.27,9]]){dot(len*tx,ty,12,'#a02d33');dot(len*tx-3,ty-5,3,'#ffb48c')}
+ c.restore()
+}
+function paperDust(){
+ for(let j=0;j<21500;j++){const n=random()*2.5+.7;rect(random()*W,random()*H,n,n,random()<.5?'#ffffff0b':'#2e140b0a')}
+}
+function tree(){
+ const gold=gradient(230,90,790,554,'#c48e38','#ffeec4','#d5a34b','#ffefb1');
+ rect(0,0,W,H,gradient(0,0,W,H,'#164a39','#073127','#0a382b','#164a37'));
+ light(540,300,495,'#5e8a53ab');light(540,130,148,'#edb54864');
+ edge(35,35,1010,1280,'#cbb579',2);edge(44,44,992,1262,'#cbb57999',1.5);
+ for(let i=0;i<125;i++){
+  const x=random()*910+85,y=78+random()*408;
+  if(Math.abs(x-540)<48+(y-90)*.55)continue;
+  if(i%8===0)star(x,y,7+random()*14,'#f6d480');
+  else dot(x,y,1+random()*3.4,'#ffe8b299')
+ }
+ for(let k=0;k<3;k++){
+  const x=540,y=165+k*76,w=104+k*63,h=148+k*13;
+  path([[x,y],[x-w*.5,y+h*.63,x-w,y+h],[x,y+h+13,x+w,y+h],[x+w*.5,y+h*.63,x,y]],gradient(0,y,0,y+h,'#144931','#216245','#176044'));
+  for(let i=0;i<7;i++){
+   const a=i/7;path([[x-w*(.99-a*.3),y+h-i*8],[x,y+h*.5-i*6,x+w*(.99-a*.3),y+h-i*8]],null,'#c4e88b2a',2,false)
+  }
+ }
+ for(let i=0;i<46;i++){
+  const y=210+random()*264,x=540+(random()-.5)*(y-170)*1.27;
+  if(i%3===0){dot(x,y,8,'#b93736');dot(x-2,y-2,2.5,'#f9c492')}
+  else {dot(x,y,3+random()*3,'#ffe599');light(x,y,17,'#ffd46978')}
+ }
+ const silk=[[544,156],[520,208,384,219,537,238],[724,261,622,272,492,304],[316,344,365,379,592,399],[848,425,824,487,585,500],[421,509,330,481,301,466]];
+ path(silk,null,'#53280f66',19,false);path(silk,null,gold,13,false);path(silk,null,'#ffebaa',3,false);
+ star(540,126,51,'#ffdf81',8,.33);star(540,126,59,'#fff4bd',4,.15);
+ letters('Merry Christmas',596,109,gold);divider(683,'#dcbc7c');
+ for(const x of [82,998])for(const y of [82,1268])star(x,y,18,'#e8ce8a');
+ branch(78,1190,203,.31,['#487453','#82a56e']);branch(1002,1190,203,pi-.31,['#487453','#82a56e']);
+ for(const x of [453,487,593,627])dot(x,1245,3,'#dbbc80');star(540,1245,21,'#edcf89')
+}
+function post(){
+ const deep='#114539',berry='#96352c',foil='#a06a28',ivory='#fff6da';
+ rect(0,0,W,H,gradient(0,0,W,H,'#f4e3bc','#fff8e5','#f9edce'));
+ const palette=[berry,'#b08a4e',deep];
+ for(let n=0;n<56;n++){
+  const x=n*49-80,col=palette[n%3];
+  for(const y of [0,H-18])path([[x,y],[x+30,y],[x+42,y+18],[x+12,y+18]],col);
+  for(const y of [0,W-18])path([[y,x],[y,x+30],[y+18,x+42],[y+18,x+12]],col)
+ }
+ edge(53,53,974,1244,'#a5814866',2);
+ for(const [l,a] of [[300,.16],[328,.39],[300,.74],[260,1.13],[201,1.4]])branch(47,63,l,a,[deep,'#557153']);
+ for(const [l,a] of [[223,.22],[262,.51],[230,1.09]])branch(1031,1286,l,pi+a,[deep,'#557153']);
+ for(const [x,y,r] of [[366,240,21],[480,110,12],[530,208,7],[262,312,10],[312,267,7],[165,1161,19],[240,1175,11],[204,1214,8],[621,133,14]])star(x,y,r,foil);
+ c.save();c.translate(867,215);c.rotate(.105);
+ rect(-96,-121,192,242,'#fffcf0');for(let i=0;i<10;i++)for(const x of [-96,96])dot(x,i*24-108,7,'#f6eacb');
+ for(let i=0;i<8;i++)for(const y of [-121,121])dot(i*24-84,y,7,'#f6eacb');
+ rect(-78,-104,156,208,berry);edge(-69,-95,138,190,'#ffe5ad',2);
+ star(0,-66,17,ivory,5,.41);
+ for(let i=0;i<3;i++){const w=36+i*10,y=-51+28*i;path([[0,y],[-w,y+54],[w,y+54]],ivory,berry,2)}
+ rect(-4,58,8,21,ivory);c.restore();
+ c.save();c.translate(696,286);c.rotate(-.23);const stamp='#355547c2';
+ for(let i=-1;i<2;i++)path([[44,i*15],[88,i*15+25,116,i*15-21,166,i*15+9]],null,stamp,3,false);
+ for(const r of [60,48]){c.strokeStyle=stamp;c.lineWidth=2;c.beginPath();c.arc(0,0,r,0,tau);c.stroke()}
+ c.fillStyle=stamp;c.font='bold 31px '+roman;c.textAlign='center';c.textBaseline='middle';c.fillText('25',0,14);c.font='bold 16px '+roman;c.fillText('DEC',0,-15);c.restore();
+ letters('Season’s Greetings',438,102,deep);divider(529,foil);
+ for(const x of [352,728])line(x,1196,540,1196,'#ae8853',2);
+ dot(540,1196,48,berry);dot(540,1196,41,'#b14932');dot(540,1196,36,berry);star(540,1196,28,'#ffdda1',8,.37)
+}
+function book(){
+ const ink='#32152a',crimson='#7f283e',snow='#ffedc8',brass='#eec27b';
+ rect(0,0,W,H,gradient(0,0,0,H,'#541628','#80263d','#692139','#36142b'));
+ edge(37,37,1006,1276,'#dcab6f',1.8);
+ for(const x of [87,993])for(const y of [87,1263])star(x,y,21,brass);
+ star(540,99,26,brass);for(let i of [-2,-1,1,2])dot(540+i*49,99,4,brass);
+ letters('Merry Christmas',214,110,snow);divider(304,brass);
+ for(let n=0;n<109;n++){
+  const x=random()*926+77,y=861+random()*375;
+  if(n%11===0)star(x,y,5+random()*9,snow);else dot(x,y,1+random()*4,'#fff7e5bb')
+ }
+ for(let s of [1,-1]){
+  for(let i=0;i<4;i++){
+   const x=540+s*(313+i*39),y=967+97*random();
+   for(let k=0;k<3;k++){const u=26+16*k,v=y+44*k;path([[x,v],[x-u,v+85],[x+u,v+85]],'#32182b');path([[x-u,v+85],[x-u*.72,v+60],[x+u*.3,v+74,x+u*.87,v+76],[x+u,v+85]],'#f8cfa3')}
+  }
+ }
+ path([[61,1230],[220,1172,413,1240],[820,1171,1019,1218],[1019,1297],[61,1297]],'#f7d7ac');
+ path([[61,1275],[419,1230,650,1280],[807,1301,1019,1250],[1019,1297],[61,1297]],snow);
+ rect(708,857,57,83,ink);rect(701,846,71,19,snow);
+ rect(260,950,560,268,'#422032');edge(260,950,560,268,brass,3);
+ path([[227,975],[303,884],[777,884],[852,975]],crimson,ink,3);
+ path([[236,957],[301,874],[765,874],[801,872,847,958],[770,929,699,947,586,941],[402,949,377,925,236,957]],snow);
+ rect(230,965,620,15,ink);
+ for(let i=0;i<19;i++){const x=236+i*32;rect(x,980,32,24,i%2?'#fcdb9d':'#b44245');dot(x+16,1002,16,i%2?'#fcdb9d':'#b44245')}
+ for(let x of [295,600]){
+  light(x+94,1100,144,'#ffab4599');rect(x,1040,185,145,ink);
+  rect(x+5,1045,175,135,gradient(0,1045,0,1180,'#fa9a41','#fff7ae','#ffbb49'));edge(x,1040,185,145,brass,3);
+  for(let n=0;n<3;n++){const y=1089+n*44;
+   for(let i=0;i<14;i++){
+    const h=8+random()*24;
+    rect(x+10+i*12,y-h,9,h,['#903840','#426250','#6b2d39','#bf7025','#743038'][Math.floor(random()*5)])
+   }line(x+3,y,x+182,y,ink,6)
+  }
+  line(x+92,1040,x+92,1185,ink,6);line(x-5,1185,x+190,1185,snow,7)
+ }
+ rect(496,1030,88,185,crimson);edge(496,1030,88,185,brass);rect(506,1040,68,94,'#ffcd71');
+ dot(540,1088,26,'#2d624c');dot(540,1088,15,'#ffc469');star(540,1112,11,'#b33431',5,.44);
+ dot(567,1168,6,snow);rect(484,1212,112,14,ink);
+ for(let x of [173,907]){
+  line(x,1012,x,1237,ink,10);line(x-15,1237,x+15,1237,ink,14);
+  light(x,1003,96,'#ffb3439a');path([[x-26,977],[x+26,977],[x+18,1028],[x-18,1028]],'#ffdb84',ink,6);
+  path([[x-35,978],[x,948],[x+35,978]],ink);dot(x,949,6,brass);
+  light(x,1004,48,'#ffef9488')
+ }
+}
+function backdrop(){
+ seed=823; c.lineJoin='round';c.lineCap='round';
+ [tree,post,book][theme]();paperDust()
+}
+const cfg=[
+ {center:946,height:430,main:'#fff6d9',accent:'#ffde8b'},
+ {center:837,height:520,main:'#134235',accent:'#923125'},
+ {center:565,height:432,main:'#fff3dc',accent:'#ffdb9d'}
+];
+const glyphs=typeof Intl!=='undefined'&&Intl.Segmenter?new Intl.Segmenter('ko',{granularity:'grapheme'}):null;
+function chars(word){return glyphs?Array.from(glyphs.segment(word),s=>s.segment):Array.from(word)}
+const room=824;
+function fits(s){
+ const m=ctx.measureText(s);
+ return Math.max(m.width,(m.actualBoundingBoxLeft||0)*2,(m.actualBoundingBoxRight||0)*2)<=room
+}
+function wrap(message){
+ const lines=[];
+ for(const para of message.split('\n')){
+  let line='',tail='';
+  for(const word of para.trim().split(/\s+/)){
+   const next=line?line+' '+word:word;
+   if(fits(next)){line=next;continue}
+   if(line)lines.push(line);
+   tail='';
+   for(const ch of chars(word)){
+    if(!fits(tail+ch)){if(!tail)return null;lines.push(tail);tail=''}
+    tail+=ch
+   }
+   line=tail
+  }
+  lines.push(line)
+ }
+ return lines
+}
+function layout(to,msg,from){
+ const card=cfg[theme];
+ for(let pass=0;pass<=1;pass++)for(let size=48;size>=(pass===0?38:30);size--){
+  const ff=size+'px '+sr,mini='600 '+Math.round(size*.85)+'px '+ss;
+  ctx.font=mini;
+  if(!fits(to)||!fits(from))continue;
+  ctx.font=ff;
+  const lines=wrap(msg),space=Math.round(size*1.49),gap=Math.round(size*1.93);
+  if(!lines||(!pass&&lines.length!==msg.split('\n').length))continue;
+  const high=(lines.length-1)*space+((to?1:0)+(from?1:0))*gap;
+  if(high+size*1.3>card.height)continue;
+  const rows=[];let y=card.center-high/2;
+  if(to){rows.push([to,y,mini,card.accent]);y+=gap}
+  lines.forEach((s,i)=>rows.push([s,y+i*space,ff,card.main]));
+  if(from)rows.push([from,card.center+high/2,mini,card.accent]);
+  return rows
+ }
+ return null
+}
+function refresh(){
+ const to=$('to').value.trim(),note=$('note').value.trim(),from=$('from').value.trim();
+ $('saved').hidden=true;$('image').removeAttribute('src');$('saveInfo').textContent='';
+ ctx.drawImage(art,0,0);ctx.textAlign='center';ctx.textBaseline='middle';
+ const rows=note?layout(to,note,from):null;
+ if(rows){
+  for(let [s,y,ff,col] of rows){ctx.font=ff;ctx.fillStyle=col;ctx.fillText(s,540,y)}
+ }else{
+  ctx.font='bold 36px '+ss;ctx.fillStyle=cfg[theme].main;
+  ctx.fillText(note?'글을 조금 줄여 주세요.':'편지 내용을 적어 주세요.',540,cfg[theme].center,room)
+ }
+ $('save').disabled=!rows;
+ $('feedback').className='small'+(!rows?' warn':'');
+ $('feedback').textContent=rows?'줄바꿈과 글자 크기를 카드에 맞췄어요.':'편지'+(note?'가 넘쳐요. 이름이나 본문, 빈 줄을 줄여 주세요.':' 내용을 적으면 저장할 수 있어요.');
+ $('card').setAttribute('aria-label',themes[theme]+(rows?' · '+[to,note,from].filter(Boolean).join(' · '):' · 입력을 확인해 주세요.'))
+}
+function choose(n){
+ theme=n;
+ themes.forEach((s,k)=>$('theme'+k).setAttribute('aria-pressed',String(k===n)));
+ $('selected').textContent=themes[n];
+ backdrop();refresh()
+}
+themes.forEach((s,i)=>{
+ $('theme'+i).onclick=()=>choose(i);
+ $('sample'+i).onclick=()=>{$('note').value=notes[i];refresh()}
+});
+['note','to','from'].forEach(id=>$(id).oninput=refresh);
+$('jump').onclick=()=>$('preview').scrollIntoView({block:'start'});
+$('save').onclick=()=>{
+ refresh();if($('save').disabled)return;
+ try{
+  const png=paper.toDataURL('image/png');
+  if(!png.startsWith('data:image/png'))throw Error('PNG');
+  $('image').src=png;$('saved').hidden=false;
+  const link=document.createElement('a');
+  $('saveInfo').textContent='다운로드 목록을 확인해 주세요. 자동으로 저장되지 않으면 아래 이미지를 길게 누르거나 우클릭해 저장하세요.';
+  if('download' in link){link.download='Christmas_Card_0'+(theme+1)+'.png';link.href=png;document.body.append(link);link.click();link.remove()}
+ }catch(e){$('feedback').textContent='PNG를 만들지 못했어요. 다른 브라우저에서 다시 열어 주세요.'}
+};
+$('note').value=notes[0];choose(0)
+})();
+</script>
+</body>
+</html>

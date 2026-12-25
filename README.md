@@ -14,14 +14,21 @@ Independent AI, software and automation research lab.
 
 ## 최신 연구 / Latest Research
 
+[Research Log #0010 — 주문서 한 장만 줘도 AI가 알아챌까요? · 크리스마스 특집](UMP/research/0010-ump-christmas-one-order.md)
+
+지난 실습에서 다른 수정본 일곱 장을 치웠어요. 원본과 수정본 한 장만 보더라도 AI는 엽서 코팅이 바뀐 걸 알아챌까요? 새로 준비한 크리스마스 주문에서는 수정본을 그대로 두고 원본 한 칸만 바꿔 봤어요.
+
+- [크리스마스 카드 공방 HTML](UMP/resources/0010/DODALAB_0010_Christmas_Studio.html) · [실습지와 선물택 PDF](UMP/resources/0010/DODALAB_0010_Christmas_Note.pdf) · [검토 요청문과 성탄 인사 TXT](UMP/resources/0010/DODALAB_0010_Christmas_Note.txt) · [검토 기록 CSV](UMP/resources/0010/DODALAB_0010_Christmas_Results.csv)
+- 카드 공방은 HTML을 내려받아 브라우저에서 열어 주세요. 오려 쓰는 선물택 네 장은 PDF 4쪽에 있어요.
+
+## 이전 연구 / Previous Research
+
 [Research Log #0009 — 합계는 180부, 주문도 맞을까요?](UMP/research/0009-ump-order-check.md)
 
 소식지가 130부, 엽서가 50부여도 다시 봐야 할 칸이 있어요. 가상 주문서 여덟 장에서 합계와 파일 전체, 주문 조건을 각각 확인해 봤어요. 같은 파일을 두고 행 순서에 관한 부탁 한 줄만 바꾸면 AI는 어느 주문서를 다시 살펴볼까요?
 
 - [주문서 실습판 HTML](UMP/resources/0009/DODALAB_0009_Order_Lab.html) · [실습지 PDF](UMP/resources/0009/DODALAB_0009_Order_Note.pdf) · [복사용 요청문 TXT](UMP/resources/0009/DODALAB_0009_Order_Note.txt) · [검사 결과와 AI 판단 CSV](UMP/resources/0009/DODALAB_0009_Order_Results.csv)
 - 실습판은 내려받아 브라우저에서 열어 주세요. 원본과 연습용 주문서도 개별로 받을 수 있어요.
-
-## 이전 연구 / Previous Research
 
 [Research Log #0008 — “30부 더” AI는 언제 되물어야 할까요?](UMP/research/0008-ump-when-to-ask.md)
 
