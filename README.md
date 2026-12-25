@@ -14,14 +14,21 @@ Independent AI, software and automation research lab.
 
 ## 최신 연구 / Latest Research
 
+[Research Log #0009 — 합계는 180부, 주문도 맞을까요?](UMP/research/0009-ump-order-check.md)
+
+소식지가 130부, 엽서가 50부여도 다시 봐야 할 칸이 있어요. 가상 주문서 여덟 장에서 합계와 파일 전체, 주문 조건을 각각 확인해 봤어요. 같은 파일을 두고 행 순서에 관한 부탁 한 줄만 바꾸면 AI는 어느 주문서를 다시 살펴볼까요?
+
+- [주문서 실습판 HTML](UMP/resources/0009/DODALAB_0009_Order_Lab.html) · [실습지 PDF](UMP/resources/0009/DODALAB_0009_Order_Note.pdf) · [복사용 요청문 TXT](UMP/resources/0009/DODALAB_0009_Order_Note.txt) · [검사 결과와 AI 판단 CSV](UMP/resources/0009/DODALAB_0009_Order_Results.csv)
+- 실습판은 내려받아 브라우저에서 열어 주세요. 원본과 연습용 주문서도 개별로 받을 수 있어요.
+
+## 이전 연구 / Previous Research
+
 [Research Log #0008 — “30부 더” AI는 언제 되물어야 할까요?](UMP/research/0008-ump-when-to-ask.md)
 
 소식지 30부를 더 인쇄할 때 기존 주문 수량은 언제 필요할까요? 가상 인쇄 업무 여섯 건에서 AI가 처음 건넨 답을 살펴보고, 두 요청에 같은 한 문장을 덧붙여 봤어요. 파일을 고쳐 달라고 한 뒤에는 인쇄대장에 실제로 저장된 수량도 확인했어요.
 
 - [실습판과 수량 계산기 HTML](UMP/resources/0008/DODALAB_0008_Clarify_Lab.html) · [실습지 PDF](UMP/resources/0008/DODALAB_0008_Clarify_Note.pdf) · [복사용 요청문 TXT](UMP/resources/0008/DODALAB_0008_Clarify_Note.txt) · [첫 답과 재시도 기록 CSV](UMP/resources/0008/DODALAB_0008_Clarify_Results.csv)
 - HTML 실습판은 내려받은 뒤 브라우저에서 열어 주세요.
-
-## 이전 연구 / Previous Research
 
 [Research Log #0007 — “마감일도 넣어 주세요” AI가 빠뜨린 걸까요? — UMP V5.5 후속 연구](UMP/research/0007-ump-v55-followup-requests.md)
 

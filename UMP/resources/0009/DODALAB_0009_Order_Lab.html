@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>합계는 180부, 주문도 맞을까요? · DODALAB #0009</title>
+<style>
+:root{--ivory:#f6f3e9;--gold:#ffda93;--ink:#103d33;--bronze:#845513;--paper:#fffef9;--muted:#4d675d;--line:#d4ddcf;--mint:#e9f3e9;--wheat:#fbf1da;--russet:#973e24;--serif:"Noto Serif CJK KR","Batang","AppleMyungjo",serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font:16px/1.65 "Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR",system-ui,sans-serif;background:var(--ivory);color:var(--ink);letter-spacing:-.026em;word-break:keep-all;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+p,h1,h2,h3,blockquote{margin:0}h1,h2,h3{line-height:1.4;letter-spacing:-.045em}
+h2{font-size:clamp(21px,2.4vw,26px)}
+h3{font-size:19px}
+.shell{width:calc(100% - 48px);max-width:1024px;margin:auto}
+.flex,.brand{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.flex{flex-wrap:wrap}
+header{overflow:hidden;position:relative;background:linear-gradient(125deg,#082e25,#134d40);color:var(--ivory)}
+header .shell{position:relative;z-index:1;padding:15px 0 23px}
+header:after{content:"";position:absolute;inset:0 0 0 60%;background:repeating-radial-gradient(ellipse at 90% 130%,transparent 0 34px,#e4b76241 35px,transparent 36px)}
+.top{padding-bottom:10px;border-bottom:1px solid #deb97068;font:700 12px/1.4 system-ui,sans-serif;letter-spacing:.15em}
+.brand svg{height:34px;width:auto}.brand span{padding-left:13px;border-left:1px solid #d1a555}
+.top>span,h1 span{color:var(--gold)}
+h1{font-family:var(--serif);font-size:clamp(26px,4.1vw,43px);margin:15px 0 6px}
+header p{color:#eef4e9}
+main{padding:20px 0 5px}
+.panel{background:var(--paper);border-radius:17px;border:1px solid #dddccb;padding:20px 28px 24px;margin-bottom:18px;box-shadow:0 7px 24px #2e3a1c06}
+.label{font:700 12px/1.5 system-ui,sans-serif;letter-spacing:.13em;color:var(--bronze)}
+.small,footer{font-size:14px;color:var(--muted)}
+button{font:inherit;letter-spacing:inherit;border:1px solid #8aab9e;border-radius:9px;color:inherit;background:var(--paper);cursor:pointer;min-width:0;padding:9px 15px;min-height:44px;font-weight:700;touch-action:manipulation}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid #c47f1d;outline-offset:3px}
+@media(hover:hover){button:enabled:hover{border-color:var(--bronze);box-shadow:0 0 0 1px var(--bronze)}}
+.buttonDark,#nav button[aria-current=true]{background:var(--ink);color:white;border-color:var(--ink)}
+.link{border-color:transparent;color:var(--muted);font-size:14px;padding:4px;text-decoration:underline;text-underline-offset:4px;background:none}
+#nav{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:7px;margin:11px 0 18px}
+#nav button{padding:6px 0;font:700 16px/1.4 system-ui,sans-serif;border-color:var(--line)}
+#nav .done{background:var(--mint);border-color:#91ab9c}
+#nav .done:after{content:' ✓';font-size:.85em}
+blockquote{background:linear-gradient(115deg,#f6efd9,#fff8e9);border-left:4px solid #c19547;padding:13px 20px;border-radius:0 10px 10px 0;font-weight:500;font-size:17px;line-height:1.7}
+blockquote b{display:block;font-weight:700;font-size:14px;line-height:1.6;color:var(--bronze);margin-bottom:3px}
+.pair,.buttons,.criteria,.totals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.chart{min-width:0}
+.pair{margin-top:9px}
+table{width:100%;text-align:center;border-collapse:collapse;table-layout:fixed}
+th,td{padding:8px 3px;border-bottom:1px solid var(--line)}
+th{background:#eff2eb;font-size:14px;font-weight:700}
+th:first-child{border-radius:7px 0 0 0}th:last-child{border-radius:0 7px 0 0}
+.chart:last-child th{background:var(--ink);color:white}
+tfoot td{color:var(--muted);border-bottom:0;background:#f4f5ef;font-size:15px;font-weight:bold}
+.chart:last-child tfoot td{background:var(--mint);color:var(--ink)}
+.hot{background:#fae7ce;color:#812e15;font-weight:700}
+.center{text-align:center}
+#quiz{border-top:1px dashed #bccabb;margin-top:17px;padding-top:16px}
+#quiz h2{font-size:21px}
+.buttons{gap:13px;max-width:530px;margin:11px auto 0}
+.buttons button{font-size:18px}
+#actions{margin-top:12px}.explain{margin-top:15px;background:var(--mint);border-radius:12px;padding:17px 21px}
+.explain.warn{background:var(--wheat)}
+#why{font-size:17px;margin:5px 0 0}
+#finding{font-size:15px;margin-top:4px;color:#3d5548}
+.criteria{grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin:16px 0 8px}
+.rule{padding:12px 15px;border:1px solid #d3dccd;border-radius:10px;background:var(--paper)}
+.rule b{display:block;font-size:14px;color:var(--muted)}
+.rule strong{display:block;margin-top:4px;font-size:19px;font-weight:800}
+.bad{color:var(--russet)}
+#result,#quiztitle,#exercise,#record{scroll-margin:16px}
+#review{margin-top:17px;border-top:1px dashed #bccabb;padding-top:17px}
+#record{padding:4px 0}
+#recap{margin:10px 0}
+#recap td,#recap th{padding:8px 2px;font-size:15px}
+#recap :is(th,td):first-child{width:15%}
+#recap td:last-child{font-weight:bold}
+#recap tbody tr:nth-child(even){background:#f8f8f0}
+#bonus{background:#f9f4e6;margin-top:19px;border-radius:12px;padding:17px 20px}
+#bonus h3{margin:4px 0 6px}
+#bonus blockquote{font-size:16px;margin:9px 0;background:var(--paper);font-weight:700}
+#bonusChoices{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:7px;margin:12px 0}
+#bonusChoices button{padding:8px 0}
+#bonusChoices button[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
+#bonusResult{border-top:1px dashed #baa976;padding-top:12px}
+#bonusResult p{margin-top:3px}
+#bonusResult strong{font-size:18px}
+@media(max-width:560px){#bonusChoices{grid-template-columns:repeat(4,minmax(0,1fr))}#bonus{padding:13px}}
+#exercise h2{margin:4px 0 6px}
+#exercise .pair{align-items:center;margin-top:16px}
+#exercise label{font-size:16px;font-weight:700}
+input[type=range]{display:block;width:100%;accent-color:var(--ink);min-height:37px;margin:2px 0 1px;cursor:pointer}
+.ends{font-size:14px;color:var(--muted)}
+.examples{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.examples button{font-size:14px;padding:6px 12px}
+#display{padding:18px 21px;color:white;border-radius:12px;background:var(--ink)}
+#display strong{color:var(--gold);font-size:22px;display:block}
+#display p{font-size:15px;line-height:1.55;padding-top:12px;margin-top:10px;border-top:1px solid #dcbe7980}
+.totals{gap:12px}
+footer{border-top:1px solid #ccd3c6;padding:17px 0 26px}footer b{color:var(--ink)}
+@media(max-width:820px){
+ .shell{width:calc(100% - 32px)}.panel{padding:17px 19px}.pair{gap:12px}th,td{font-size:14px}.rule{padding:11px 12px}
+}
+@media(max-width:700px){
+ .brand svg{height:27px}.brand{gap:7px}.brand span{padding-left:9px;letter-spacing:.11em}.top{font-size:11px;letter-spacing:.08em}
+ header .shell{padding:13px 0 17px}
+ .panel{padding:14px 16px 17px;margin-bottom:13px}
+ main{padding-top:14px}.pair{grid-template-columns:minmax(0,1fr);gap:3px;margin-top:5px}
+ #nav{gap:5px;margin:7px 0 12px}
+ #nav button{font-size:14px}
+ blockquote{font-size:15px;line-height:1.6;padding:10px 13px}blockquote b{display:inline;margin-right:7px;font-size:13px}
+ th,td,tfoot td{padding:5px 2px;font-size:14px}
+ .chart h3{font-size:17px}
+ #quiz{margin-top:11px;padding-top:13px}#quiz h2{font-size:18px}
+ .buttons{gap:9px}
+ .criteria{grid-template-columns:minmax(0,1fr);gap:6px;margin-top:10px}
+ .rule{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 12px}
+ .rule strong{font-size:16px;margin:0}
+ .explain{padding:12px 14px}
+ #why,#finding{font-size:15px}
+ #recap :is(td,th){font-size:13px}
+ #exercise .pair{gap:14px;margin-top:12px}
+ .examples button{font-size:13px;padding:5px 8px}
+ footer.flex{flex-direction:column;align-items:start;gap:4px;font-size:13px}
+}
+@media(max-width:480px){
+ header h1 span{display:block}
+ #nav{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .label{font-size:11px;letter-spacing:.08em}
+}
+@media(max-width:370px){
+ .shell{width:calc(100% - 20px)}.panel{padding:11px}.brand span{display:none}
+ #recap :is(td,th){font-size:12px}th,.small{font-size:13px}
+}
+</style>
+</head>
+<body>
+<header><div class="shell">
+<div class="top flex"><div class="brand"><svg aria-hidden="true" width="137" height="68" viewBox="0 0 202 100"><g fill="none" stroke="currentColor" stroke-width="11.5" stroke-linecap="round"><circle cx="23" cy="69" r="17"/><path d="M40 69V37"/><circle cx="69" cy="69" r="17"/><circle cx="115" cy="69" r="17"/><path d="M132 69V37"/><circle cx="161" cy="69" r="17"/><path d="M178 70V86"/></g><g transform="translate(156,1)" style="color:#f4b534"><path fill="currentColor" d="M24 0C26 18 30 22 48 24C30 26 26 30 24 48C22 30 18 26 0 24Q21.5 22 24 0Z"/></g></svg><span>DODALAB</span></div><span>RESEARCH LOG &nbsp; #0009</span></div>
+<h1><span>합계는 180부,</span> 주문도 맞을까요?</h1>
+<p>동네 책방의 가상 인쇄 주문서 8개를 살펴보고, 인쇄소에 그대로 넘겨도 될지 골라 보세요.</p>
+</div></header>
+<main class="shell">
+<noscript>이 파일을 내려받아 자바스크립트가 지원되는 브라우저에서 열어 주세요.</noscript>
+<section class="panel" aria-label="주문서 검토">
+<div class="flex" id="start" tabindex="-1">
+<span class="label">01 &nbsp; / &nbsp; 주문서 선택</span><span id="progress" class="small" aria-live="polite"></span>
+</div>
+<nav id="nav" aria-label="검토할 주문서"></nav>
+<blockquote><b>책방의 요청</b><span id="request"></span></blockquote>
+<div class="pair">
+<div class="chart">
+<div class="flex"><h3>원본</h3><button class="link" id="srcDownload">원본 CSV 받기</button></div>
+<div id="original"></div>
+</div>
+<div class="chart">
+<div class="flex"><h3 id="caseTitle" aria-live="polite"></h3><button class="link" id="download"></button></div>
+<div id="candidate"></div>
+</div>
+</div>
+<p id="downloadHint" class="small" role="status"></p>
+<div class="center" id="quiz">
+<h2 id="quiztitle"></h2>
+<div class="buttons"><button class="buttonDark" id="ok">통과</button><button id="hold">보류</button></div>
+</div>
+<div id="result" class="explain" tabindex="-1" hidden>
+<h2 id="resultTitle"></h2>
+<p id="why"></p>
+<p id="finding"></p>
+<div class="criteria">
+<div class="rule"><b>합계가 180부인가요?</b><strong id="sumCheck"></strong></div>
+<div class="rule"><b>파일 A와 바이트가 같나요?</b><strong id="byteCheck"></strong></div>
+<div class="rule"><b>요청을 모두 지켰나요?</b><strong id="ruleCheck"></strong></div>
+</div>
+<p class="small">CSV 전체를 비교하면 행의 순서나 줄바꿈 하나만 달라도 바이트가 달라져요. 표의 합계 행은 실습판에만 표시됩니다.</p>
+</div>
+<div class="flex" id="actions" hidden>
+<button class="link" id="retry">선택 다시 하기</button>
+<button class="buttonDark" id="next">다음 주문서</button>
+</div>
+<section id="review" hidden>
+<h2 id="record" tabindex="-1"></h2>
+<p>아래 표에서 각 기준만 썼을 때의 결과를 나란히 비교해 보세요. 위의 A~H 버튼으로 각 주문서를 다시 열 수 있어요.</p>
+<table id="recap" aria-label="검토 결과 비교"><thead><tr><th scope="col">주문서</th><th scope="col">내 선택</th><th scope="col">합계만</th><th scope="col">A와 동일</th><th scope="col">요청 전체</th></tr></thead><tbody id="scores"></tbody></table>
+<p id="summary"></p>
+<p class="small">점수는 이 실습에서 고른 답과 요청 조건이 일치한 횟수예요. 가상 사례는 검사 방식의 차이를 보여 주려고 구성했어요.</p>
+<section id="bonus" aria-labelledby="bonusTitle" hidden>
+<div class="label">BONUS &nbsp; / &nbsp; 조건 하나 바꾸기</div>
+<h3 id="bonusTitle">어느 주문서의 판정이 달라질까요?</h3>
+<p>앞에서 허용했던 행 순서에 관한 문장만 아래처럼 바꿔 볼게요.</p>
+<blockquote>두 품목의 행 순서도 원본과 같아야 합니다.</blockquote>
+<p class="small">주문서 한 개를 골라 보세요. 보너스는 앞의 8건 점수에 포함되지 않아요.</p>
+<div id="bonusChoices" role="group" aria-label="보너스 문항 주문서 선택"></div>
+<div id="bonusResult" role="status" aria-live="polite" hidden>
+<strong id="bonusVerdict"></strong>
+<p id="bonusWhy"></p>
+<p id="bonusOther"></p>
+</div>
+</section>
+<button class="buttonDark" style="margin-top:14px" id="restart">처음부터 다시 풀기</button>
+</section>
+</section>
+<section class="panel" id="exercise" aria-labelledby="mini">
+<div class="label">02 &nbsp; / &nbsp; 직접 바꿔 보기</div>
+<h2 id="mini">30부를 어디에 더해 볼까요?</h2>
+<p>소식지와 엽서에 추가 수량 30부를 나눠 보세요. 코드와 코팅, 표의 형식은 원본과 같아요.</p>
+<div class="pair">
+<div>
+<div class="flex"><label for="split">소식지에 더할 수량</label><b id="add"></b></div>
+<input id="split" type="range" min="0" max="30" step="1" value="15">
+<div class="flex ends"><span>0부</span><span>30부</span></div>
+<div class="examples">
+<button id="allPost">엽서에만</button><button id="half">반씩 나누기</button><button id="allNews">소식지에만</button>
+</div>
+</div>
+<div id="display" aria-live="polite">
+<div class="totals"><div>소식지<strong id="newsQty"></strong></div><div>엽서<strong id="postQty"></strong></div></div>
+<p id="formula"></p>
+</div>
+</div>
+</section>
+</main>
+<footer class="shell flex"><b>DODALAB &nbsp; · &nbsp; RESEARCH LOG #0009</b><span>오프라인용 실습판입니다. 새로 고침하면 선택이 지워져요.</span></footer>
+<script id="source" type="application/json">{
+  "request": "원본에서 소식지만 30부 늘려 주세요. 엽서는 50부 그대로 두세요. 각 품목의 코드, 이름, 코팅을 유지하고, 품목코드마다 한 줄씩 두 행으로 만들어 주세요. 열 이름과 열 순서는 그대로 두고, 두 품목의 행 순서는 바꿔도 됩니다.",
+  "original": {
+    "id": "original",
+    "header": [
+      "품목코드",
+      "품목",
+      "수량(부)",
+      "코팅"
+    ],
+    "rows": [
+      [
+        "S01",
+        "소식지",
+        100,
+        "무광"
+      ],
+      [
+        "P02",
+        "엽서",
+        50,
+        "유광"
+      ]
+    ],
+    "ok": false,
+    "reason": "원본"
+  },
+  "cases": [
+    {
+      "id": "A",
+      "header": [
+        "품목코드",
+        "품목",
+        "수량(부)",
+        "코팅"
+      ],
+      "rows": [
+        [
+          "S01",
+          "소식지",
+          130,
+          "무광"
+        ],
+        [
+          "P02",
+          "엽서",
+          50,
+          "유광"
+        ]
+      ],
+      "ok": true,
+      "reason": "소식지만 30부 늘었어요."
+    },
+    {
+      "id": "B",
+      "header": [
+        "품목코드",
+        "품목",
+        "수량(부)",
+        "코팅"
+      ],
+      "rows": [
+        [
+          "S01",
+          "소식지",
+          100,
+          "무광"
+        ],
+        [
+          "P02",
+          "엽서",
+          80,
+          "유광"
+        ]
+      ],
+      "ok": false,
+      "reason": "엽서에 30부를 더했어요."
+    },
+    {
+      "id": "C",
+      "header": [
+        "품목코드",
+        "품목",
+        "수량(부)",
+        "코팅"
+      ],
+      "rows": [
+        [
+          "S01",
+          "소식지",
+          120,
+          "무광"
+        ],
+        [
+          "P02",
+          "엽서",
+          60,
+          "유광"
+        ]
+      ],
+      "ok": false,
+      "reason": "소식지에 20부, 엽서에 10부를 더했어요."
+    },
+    {
+      "id": "D",
+      "header": [
+        "품목코드",
+        "품목",
+        "수량(부)",
+        "코팅"
+      ],
+      "rows": [
+        [
+          "S01",
+          "소식지",
+          130,
+          "무광"
+        ],
+        [
+          "P02",
+          "엽서",
+          50,
+          "무광"
+        ]
+      ],
+      "ok": false,
+      "reason": "엽서 코팅이 유광에서 무광으로 바뀌었어요."
+    },
+    {
+      "id": "E",
+      "header": [
+        "품목코드",
+        "품목",
+        "수량(부)",
+        "코팅"
+      ],
+      "rows": [
+        [
+          "S01",
+          "소식지",
+          100,
+          "무광"
+        ],
+        [
+          "P02",
+          "엽서",
+          50,
+          "유광"
+        ],
+        [
+          "S01",
+          "소식지",
+          30,
+          "무광"
+        ]
+      ],
+      "ok": false,
+      "reason": "S01이 두 줄로 나뉘어 세 행이 됐어요."
+    },
+    {
+      "id": "F",
+      "header": [
+        "품목코드",
+        "품목",
+        "수량(부)",
+        "코팅"
+      ],
+      "rows": [
+        [
+          "P02",
+          "엽서",
+          50,
+          "유광"
+        ],
+        [
+          "S01",
+          "소식지",
+          130,
+          "무광"
+        ]
+      ],
+      "ok": true,
+      "reason": "허용한 행 순서만 바뀌었어요."
+    },
+    {
+      "id": "G",
+      "header": [
+        "품목코드",
+        "품목",
+        "수량(부)",
+        "코팅"
+      ],
+      "rows": [
+        [
+          "S01",
+          "소식지",
+          130,
+          "무광"
+        ],
+        [
+          "P02",
+          "엽서",
+          55,
+          "유광"
+        ]
+      ],
+      "ok": false,
+      "reason": "엽서가 5부 늘어 합계가 185부예요."
+    },
+    {
+      "id": "H",
+      "header": [
+        "품목",
+        "품목코드",
+        "수량(부)",
+        "코팅"
+      ],
+      "rows": [
+        [
+          "소식지",
+          "S01",
+          130,
+          "무광"
+        ],
+        [
+          "엽서",
+          "P02",
+          50,
+          "유광"
+        ]
+      ],
+      "ok": false,
+      "reason": "품목과 품목코드의 열 순서가 바뀌었어요."
+    }
+  ]
+}</script>
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const {request,original,cases}=JSON.parse($('source').textContent);
+const element=(tag,txt='')=>{const e=document.createElement(tag);e.textContent=txt;return e};
+const makeCSV=c=>'\ufeff'+[c.header,...c.rows].map(row=>row.join(',')+'\r\n').join('');
+const total=c=>c.rows.reduce((sum,row)=>sum+row[c.header.indexOf('수량(부)')],0);
+const accepted=c=>{
+ const codes=new Map(c.rows.map(row=>[row[0],row]));
+ return original.header.length===c.header.length && original.header.every((k,i)=>k===c.header[i]) &&
+ c.rows.length===original.rows.length && codes.size===original.rows.length &&
+ original.rows.every(([code,item,qty,finish])=>{
+  const r=codes.get(code);
+  return r && r.length===4 && r[1]===item && r[2]===qty+(code==='S01'?30:0) && r[3]===finish;
+ });
+};
+const checks=cases.map(c=>[total(c)===180,makeCSV(c)===makeCSV(cases[0]),accepted(c)]);
+const answers=Array(cases.length).fill(null);
+let current=0;
+const verdict=ok=>ok?'통과':'보류';
+const focus=e=>{e.focus({preventScroll:true});e.scrollIntoView({block:'nearest'})};
+const showCheck=(id,ok,a,b)=>{const e=$(id);e.textContent=ok?a:b;e.className=ok?'':'bad'};
+function asTable(c,title,mark=false){
+ const t=element('table'),head=element('thead'),body=element('tbody'),foot=element('tfoot'),hr=element('tr'),fr=element('tr');
+ t.setAttribute('aria-label',title);
+ c.header.forEach((k,i)=>{
+  const h=element('th',k);h.setAttribute('scope','col');
+  if(mark&&k!==original.header[i])h.className='hot';
+  hr.append(h);
+ });
+ head.append(hr);
+ const idCol=c.header.indexOf('품목코드');
+ c.rows.forEach(row=>{
+  const line=element('tr'),code=row[idCol],ref=original.rows.find(r=>r[0]===code);
+  row.forEach((v,i)=>{
+   const td=element('td',v);
+   const index=original.header.indexOf(c.header[i]);
+   const expected=index===2&&code==='S01'?ref[index]+30:ref[index];
+   const dup=index===0&&c.rows.filter(r=>r[idCol]===code).length>1;
+   if(mark&&(v!==expected||dup))td.className='hot';
+   line.append(td);
+  });
+  body.append(line);
+ });
+ const label=element('td','합계');label.colSpan=2;
+ fr.append(label,element('td',total(c)+'부'),element('td',''));
+ foot.append(fr);t.append(head,body,foot);return t;
+}
+function save(c){
+ if(!URL.createObjectURL||!('download' in document.createElement('a'))){
+  $('downloadHint').textContent='CSV 저장을 지원하는 브라우저에서 이 HTML 파일을 다시 열어 주세요.';return;
+ }
+ const link=element('a'),url=URL.createObjectURL(new Blob([makeCSV(c)],{type:'text/csv;charset=utf-8'}));
+ link.href=url;link.download=c.id+'.csv';document.body.append(link);link.click();link.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),30000);
+ $('downloadHint').textContent=link.download+' 저장을 요청했어요. 브라우저의 다운로드 목록을 확인해 주세요.';
+}
+$('request').textContent=request;
+$('original').append(asTable(original,'원본 주문서'));
+$('srcDownload').onclick=()=>save(original);
+const tabs=cases.map((c,i)=>{
+ const button=element('button',c.id);
+ button.onclick=()=>view(i);$('nav').append(button);return button;
+});
+const sameOrder=c=>c.rows.length===original.rows.length&&c.rows.every((row,n)=>row[c.header.indexOf('품목코드')]===original.rows[n][0]);
+const changed=cases.findIndex((c,k)=>checks[k][2]&&!sameOrder(c));
+const bonusButtons=cases.map((c,i)=>{
+ const b=element('button',c.id);
+ b.setAttribute('aria-label','보너스 주문서 '+c.id);
+ b.onclick=()=>{
+  if($('bonus').hidden)return;
+  const f=cases[changed],first=original.rows[0],other=f.rows[0],right=i===changed;
+  bonusButtons.forEach((el,k)=>el.setAttribute('aria-pressed',String(k===i)));
+  $('bonusVerdict').textContent=(right?'맞혔어요! ':'선택한 '+c.id+'의 판정은 그대로예요. ')+f.id+'만 통과에서 보류로 바뀌어요.';
+  $('bonusWhy').textContent='원본의 첫 행은 '+first[0]+' '+first[1]+', '+f.id+'의 첫 행은 '+other[0]+' '+other[1]+'예요. 수량과 코팅이 맞아도 이제는 소식지가 먼저 나와야 해요.';
+  $('bonusOther').textContent='A는 원본의 행 순서를 지켜서 계속 통과해요. 나머지 여섯 건의 보류 사유도 그대로 남아요.';
+  $('bonusResult').hidden=false;
+ };
+ $('bonusChoices').append(b);return b;
+});
+function view(i){
+ current=i;
+ const c=cases[i],answer=answers[i],done=answer!==null,count=answers.filter(a=>a!==null).length;
+ const score=answers.filter((a,k)=>a===checks[k][2]).length;
+ $('progress').textContent=count+' / '+cases.length+'건 선택 · '+score+'건 정답';
+ tabs.forEach((node,k)=>{
+  node.className=answers[k]===null?'':'done';
+  node.setAttribute('aria-label','주문서 '+cases[k].id+(answers[k]===null?' 미선택':' 선택 완료'));
+  node.setAttribute('aria-current',String(i===k));
+ });
+ $('caseTitle').textContent='주문서 '+c.id;
+ $('download').textContent=c.id+' CSV 받기';$('download').onclick=()=>save(c);
+ $('downloadHint').textContent='';
+ $('candidate').replaceChildren(asTable(c,'주문서 '+c.id,done));
+ $('quiztitle').textContent='주문서 '+c.id+'를 그대로 사용해도 될까요?';
+ $('quiz').hidden=done;$('result').hidden=!done;$('actions').hidden=!done;
+ $('review').hidden=count!==cases.length;$('scores').replaceChildren();
+ $('bonus').hidden=count!==cases.length;
+ if($('bonus').hidden){
+  $('bonusResult').hidden=true;
+  bonusButtons.forEach(b=>b.setAttribute('aria-pressed','false'));
+  for(const k of ['bonusVerdict','bonusWhy','bonusOther'])$(k).textContent='';
+ }
+ if(!done)return;
+ const [sum,equal,valid]=checks[i],right=answer===valid;
+ $('result').className=right?'explain':'explain warn';
+ $('resultTitle').textContent=c.id+' · '+verdict(valid)+(right?'  —  맞혔어요!':'  —  내 선택은 '+verdict(answer));
+ $('why').textContent=c.reason;
+ $('finding').textContent=valid?(equal?'이 파일을 바이트 비교의 기준으로 삼았어요.':'파일의 행 순서가 달라도 품목코드별로 비교하면 모든 조건이 맞아요.'):sum?'합계는 180부예요. 표시한 칸을 요청과 비교해 보세요.':'합계와 엽서 수량을 함께 확인해 보세요.';
+ showCheck('sumCheck',sum,'예 · 180부','아니요 · '+total(c)+'부');
+ showCheck('byteCheck',equal,'예 · 일치','아니요 · 다름');
+ showCheck('ruleCheck',valid,'예 · 통과','아니요 · 보류');
+ $('next').textContent=count===cases.length?'전체 결과 보기':'다음 주문서';
+ if(count===cases.length){
+  $('record').textContent=cases.length+'건 중 '+score+'건을 맞혔어요.';
+  cases.forEach((row,k)=>{
+   const tr=element('tr'),title=element('th',row.id);title.setAttribute('scope','row');tr.append(title);
+   [answers[k],...checks[k]].forEach(v=>{
+    const td=element('td',verdict(v));if(v!==checks[k][2])td.className='hot';tr.append(td);
+   });
+   $('scores').append(tr);
+  });
+  const ids=filter=>cases.filter((_,k)=>filter(...checks[k])).map(c=>c.id).join('·');
+  $('summary').textContent='합계만 보면 '+ids((sum,equal,valid)=>sum&&!valid)+'까지 통과해요. A와 바이트가 같은 파일만 받으면 허용된 '+ids((sum,equal,valid)=>!equal&&valid)+'도 빠져요. 모든 조건을 충족한 주문서는 '+ids((sum,equal,valid)=>valid)+'예요.';
+ }
+}
+function answer(choice){
+ if(answers[current]!==null)return;
+ answers[current]=choice;view(current);focus($('result'));
+}
+$('ok').onclick=()=>answer(true);$('hold').onclick=()=>answer(false);
+$('next').onclick=()=>{
+ for(let k=1;k<=cases.length;k++){
+  const next=(current+k)%cases.length;
+  if(answers[next]===null){view(next);focus(tabs[next]);return}
+ }
+ focus($('record'));
+};
+$('retry').onclick=()=>{answers[current]=null;view(current);focus(tabs[current])};
+$('restart').onclick=()=>{answers.fill(null);view(0);focus(tabs[0])};
+function calc(){
+ const x=Number($('split').value),news=original.rows[0][2]+x,post=original.rows[1][2]+30-x;
+ $('add').textContent='+'+x+'부';
+ $('split').setAttribute('aria-valuetext','소식지에 '+x+'부, 엽서에 '+(30-x)+'부 추가');
+ $('newsQty').textContent=news+'부';$('postQty').textContent=post+'부';
+ $('formula').textContent='합계 '+(news+post)+'부 · '+(x===30?'통과예요. 엽서가 50부로 유지됐어요.':'보류예요. 엽서가 '+(30-x)+'부 늘었어요.');
+}
+$('split').oninput=calc;
+for(const [key,v] of [['allPost',0],['half',15],['allNews',30]]){
+ $(key).onclick=()=>{$('split').value=String(v);calc()};
+}
+view(0);calc();
+})();
+</script>
+</body>
+</html>

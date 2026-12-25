@@ -14,11 +14,13 @@ AI의 조사, 판단, 실행 및 검증을 지원하는 공통 지침을 연구�
 | 0006 | [AI가 틀린 걸까요? 채점표가 틀린 걸까요? — UMP V5.5 후속 연구](research/0006-ump-v55-scoring-review.md) | 공개 |
 | 0007 | [“마감일도 넣어 주세요” AI가 빠뜨린 걸까요? — UMP V5.5 후속 연구](research/0007-ump-v55-followup-requests.md) | 공개 |
 | 0008 | [“30부 더” AI는 언제 되물어야 할까요?](research/0008-ump-when-to-ask.md) | 공개 |
+| 0009 | [합계는 180부, 주문도 맞을까요?](research/0009-ump-order-check.md) | 공개 |
 
 초기 빌드부터 순차적으로 연구 기록을 복원하여 공개합니다. 버전 원문과 검증 자료는 확인 및 공개 범위 검토 후 등록합니다.
 
 ## 독자용 자료
 
+- #0009 인쇄대장 검토 · [주문서 실습판 HTML](resources/0009/DODALAB_0009_Order_Lab.html) · [실습지 PDF](resources/0009/DODALAB_0009_Order_Note.pdf) · [복사용 요청문 TXT](resources/0009/DODALAB_0009_Order_Note.txt) · [검사 결과와 AI 판단 CSV](resources/0009/DODALAB_0009_Order_Results.csv)
 - #0008 인쇄 수량 실습 · [실습판과 수량 계산기 HTML](resources/0008/DODALAB_0008_Clarify_Lab.html) · [실습지 PDF](resources/0008/DODALAB_0008_Clarify_Note.pdf) · [복사용 요청문 TXT](resources/0008/DODALAB_0008_Clarify_Note.txt) · [첫 답과 재시도 기록 CSV](resources/0008/DODALAB_0008_Clarify_Results.csv)
 - #0007 다시 부탁한 이유 · [직접 분류하기 HTML](resources/0007/DODALAB_0007_Followup_Lab.html) · [실습지 PDF](resources/0007/DODALAB_0007_Followup_Note.pdf) · [검토 메모 TXT](resources/0007/DODALAB_0007_Followup_Note.txt) · [판정과 근거 CSV](resources/0007/DODALAB_0007_Followup_Results.csv)
 - #0006 공지 채점 실습 · [실습판 HTML](resources/0006/DODALAB_0006_Scoring_Lab.html) · [인쇄용 PDF](resources/0006/DODALAB_0006_Scoring_Note.pdf) · [검토 질문 TXT](resources/0006/DODALAB_0006_Scoring_Note.txt) · [판정 결과 CSV](resources/0006/DODALAB_0006_Scoring_Results.csv)
