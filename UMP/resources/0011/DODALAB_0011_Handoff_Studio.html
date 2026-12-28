@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>새 대화 인계 메모 만들기 · DODALAB #0011</title>
+<style>
+:root{--ink:#123e32;--pine:#0a352d;--hint:#49675d;--muted:#52695e;--bronze:#83581c;--gold:#f5cd83;--cream:#faf8ed;--paper:#fffef9;--line:#d4d7c7;--serif:"Iowan Old Style",Georgia,"AppleMyungjo","Batang","Noto Serif CJK KR",serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:radial-gradient(ellipse at 85% 0%,#fffef5,transparent 55%),#f4f1e5;font:16px/1.65 "Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR",system-ui,sans-serif;word-break:keep-all;letter-spacing:-.025em;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+button,input,textarea{font:inherit;letter-spacing:inherit;color:inherit;border-radius:9px}
+h1,h2,h3,p{margin:0}
+h1,h2{word-break:keep-all;letter-spacing:-.055em;line-height:1.32}
+h1{font-family:var(--serif);font-size:clamp(28px,4.5vw,48px);color:#fff9e7}
+h1 b{font-weight:inherit;color:var(--gold)}
+h2{font-size:clamp(21px,2.8vw,26px)}
+[hidden]{display:none!important}
+.wrap{max-width:1096px;width:calc(100% - 64px);margin:auto}
+.flex,.brand,.tools,.fieldHead{display:flex;gap:12px;justify-content:space-between;align-items:center}
+header{background:linear-gradient(117deg,#05291f 5%,#104638 100%);color:#fcf3d9;position:relative;isolation:isolate;overflow:hidden}
+.draw{position:absolute;pointer-events:none;bottom:0;left:max(57%,calc(50% + 50px));width:550px;z-index:-1}
+header .flex{border-bottom:1px solid #ece2af59;padding:12px 0 10px}
+.mono{font:700 12px/1.4 system-ui,sans-serif;letter-spacing:.15em}
+.brand>svg{width:76px;height:38px}
+.brand span{border-left:1px solid #e9bc74a8;padding-left:12px}
+.edition{color:var(--gold)}
+header .intro{padding:26px 0 35px}
+header .intro p{color:#ededd9;margin-top:7px;max-width:57%}
+button{min-height:44px;background:#fffef9;border:1px solid #bccebd;padding:8px 17px;font-weight:650;cursor:pointer;transition:background .15s;touch-action:manipulation}
+button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--cream)}
+button:disabled{opacity:.54;cursor:default}
+:focus-visible{outline:3px solid #d5993c;outline-offset:3px}
+@media(hover:hover){button:enabled:hover{box-shadow:0 0 0 1.5px #bd923f}}
+.small{font-size:14px;color:var(--hint);line-height:1.6}
+.categories{padding:22px 0 16px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.group{display:flex;gap:6px;align-items:stretch}
+.categories button{border-radius:100px;font-size:15px}
+.categories .small{font-size:13px}
+.pane{display:grid;grid-template-columns:1.04fr 1fr;gap:22px;align-items:start}
+.hold{min-width:0;position:sticky;top:18px}
+.box{min-width:0;background:var(--paper);border:1px solid #dcdccc;border-radius:18px;padding:26px 30px 29px;box-shadow:0 11px 26px #12372b07}
+.box .label{color:var(--bronze);margin-bottom:8px;font-size:11px}
+.edit h2 span{color:var(--bronze)}
+.count{color:var(--hint);font-weight:550;font-size:14px;white-space:nowrap}
+.steps{display:flex;gap:5px;margin:16px 0 18px}
+.steps i{flex:1;height:4px;border-radius:6px;background:#e1e4d8}
+.steps i.ok{background:#187056}
+.fieldHead{justify-content:flex-start;gap:9px;margin:15px 0 6px;font-weight:700}
+.fieldHead b{font:italic 21px/1.1 var(--serif);color:var(--bronze)}
+.fieldHead small{font-size:13px;font-weight:500;color:var(--muted)}
+input,textarea{display:block;min-width:0;width:100%;color:var(--ink);background:#fafaf3;border:1px solid #cdd7c9;padding:9px 13px;line-height:1.62;resize:vertical;min-height:48px;font-size:16px}
+textarea{min-height:72px;overflow-wrap:anywhere;word-break:normal}
+input:focus,textarea:focus{border-color:#7c9e8b}
+::placeholder{color:#64776b;opacity:1}
+.divider{border-top:1px solid var(--line);padding-top:3px;margin-top:17px}
+.dark{background:linear-gradient(145deg,#124b3e,#082e24);border-color:#123c31;color:#fffaef;position:relative;overflow:hidden}
+.dark .label{color:var(--gold)}
+.dark>.flex{align-items:baseline}
+.dark .count,.dark .small{color:#d6e5d9}
+.dark .count{margin-left:auto}
+.preview{background:#fffdf1;color:var(--ink);border-radius:3px;position:relative;margin:20px 0 14px;padding:16px 15px 13px;box-shadow:0 5px 16px #00110d35;transform:rotate(-.2deg)}
+.preview:before{content:"";width:63px;height:11px;background:#eed48cdc;position:absolute;top:-6px;left:calc(50% - 31px);transform:rotate(4deg)}
+#result{background:transparent;border:0;resize:vertical;font-size:16px;line-height:1.72;min-height:225px;max-height:60vh;padding:5px 3px 11px;overflow-wrap:anywhere}
+#result:focus-visible{outline:2px solid #b79553}
+#status{font-size:14px;min-height:1.65em;color:#f5da9e;margin-top:5px}
+.tools{gap:9px}
+.tools button{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 7px}
+.tools svg{height:18px;width:18px;flex:none}
+#copy{background:var(--gold);color:#193627;border-color:var(--gold)}
+#save{background:#164c3f;color:#fff9eb;border-color:#90a99b}
+#restore{font-size:14px;text-decoration:underline;text-underline-offset:4px;border:0;padding:4px 8px;background:transparent;color:#476457}
+.safe{display:flex;align-items:flex-start;gap:7px;margin:14px 3px 0}
+.safe svg{width:17px;flex:none;margin-top:3px}
+.primer{margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}
+.primer h2{font-family:var(--serif)}
+.primer p{margin-top:10px}
+.primer .switch{margin-top:18px}
+.primer button{flex:1;padding:8px 5px;font-size:15px}
+.sample{background:#edf0e5;border-radius:14px;padding:17px 19px;min-width:0}
+.sample .group button{font-family:system-ui,sans-serif;letter-spacing:0;font-variant-numeric:tabular-nums}
+.card{margin:13px 0 8px;background:#fffef8;border-radius:10px;border:1px solid #d3dbcb;display:grid;grid-template-columns:76px 1fr;align-items:center;padding:15px 4px}
+.calDay{text-align:center;font-size:13px;color:var(--bronze);border-right:1px solid #d7dbcb;line-height:1.4}
+.calDay b{display:block;font:32px/1.06 var(--serif);color:var(--ink)}
+.calMsg{padding-left:18px}
+#display{font-size:clamp(17px,2vw,21px);letter-spacing:-.045em;line-height:1.4;display:block}
+#explain{font-size:14px;color:var(--hint);min-height:2em}
+footer{border-top:1px solid #cfd4c5;padding:19px 0 23px;margin-top:26px}
+footer .small{font-size:13px}
+footer .mono{color:var(--bronze);font-size:11px}
+@media(max-width:920px){
+.wrap{width:calc(100% - 40px)}.pane,.primer{gap:15px}.box{padding:23px 20px}.draw{width:450px;left:60%}
+.categories{gap:8px}.primer h2{font-size:21px}.calMsg{padding-left:12px}.card{grid-template-columns:62px 1fr}
+}
+@media(max-width:750px){
+.wrap{width:calc(100% - 32px)}.pane,.primer{grid-template-columns:minmax(0,1fr);gap:16px}.hold{position:static}
+.box{padding:22px 20px;border-radius:15px}.categories .group{display:grid;grid-template-columns:1fr 1.4fr 1fr .85fr;width:100%;gap:5px}
+.categories button{padding:7px 3px;font-size:14px}
+.categories{padding:14px 0 12px}header .intro{padding:26px 0 25px}header .intro p{max-width:75%;font-size:14px}
+.draw{opacity:.32;left:54%;width:315px}
+.brand>svg{width:61px;height:34px}.brand,.flex{gap:8px}.brand span{padding-left:8px}.mono{font-size:11px;letter-spacing:.1em}
+.sample{padding:13px}.primer{margin-top:20px}footer.flex{flex-wrap:wrap}#result{max-height:none}.card{padding:14px 8px}
+}
+@media(max-width:390px){
+.wrap{width:calc(100% - 24px)}.box{padding:19px 15px}h1{font-size:25px}h2{font-size:20px}.mono{font-size:10px}
+.primer button,.categories button{font-size:13px}.sample{padding:10px}.card{grid-template-columns:45px 1fr}.calMsg{padding-left:10px}#display{font-size:16px}
+header .intro p{max-width:90%}.edition span{display:none}
+}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+</style>
+</head>
+<body>
+<header>
+<svg class="draw" width="550" viewBox="0 0 550 202" fill="none" aria-hidden="true">
+<defs>
+ <radialGradient id="haze"><stop stop-color="#f9c874" stop-opacity=".57"/><stop offset="1" stop-color="#ffdc84" stop-opacity="0"/></radialGradient>
+ <linearGradient id="rise" x2="0" y2="1"><stop stop-color="#fffcd8"/><stop offset="1" stop-color="#dca54e"/></linearGradient>
+ <path id="spark" d="M0-9Q1 0 9 0Q0 1 0 9Q-1 0-9 0Q0-1 0-9" fill="#ffdf9b"/>
+</defs>
+<circle cx="263" cy="155" r="130" fill="url(#haze)"/>
+<g stroke="#ffdb94" opacity=".34"><circle cx="263" cy="155" r="63"/><circle cx="263" cy="155" r="79"/><circle cx="263" cy="155" r="95"/></g>
+<circle cx="263" cy="155" r="45" fill="url(#rise)"/>
+<path d="M0 193Q90 100 204 144T406 139Q483 98 550 152V202H0" fill="#6d9067"/>
+<path d="M0 203Q119 127 236 163T413 153Q500 120 550 150V202" fill="#2f644e"/>
+<path d="M0 205Q117 153 232 180T431 164Q520 141 550 171V202" fill="#133f33"/>
+<path d="M32 181Q140 117 253 159" stroke="#f6da99" opacity=".7"/>
+<path d="M270 107Q311 90 338 112Q317 84 355 72" stroke="#f9de9f" stroke-dasharray="3 6" stroke-linecap="round"/>
+<path d="M356 70L405 54L382 87L373 75ZM373 75L405 54" stroke="#ffe6b1" stroke-width="1.8" stroke-linejoin="round" fill="#ffe6b1" fill-opacity=".13"/>
+<use href="#spark" x="165" y="87"/><use href="#spark" x="437" y="109"/><use href="#spark" x="112" y="119"/>
+<circle cx="233" cy="88" r="2" fill="#f7cf79"/><circle cx="403" cy="123" r="2" fill="#f7cf79"/>
+</svg>
+<div class="wrap">
+<div class="flex"><div class="brand"><svg aria-hidden="true" width="137" height="68" viewBox="0 0 202 100"><g fill="none" stroke="currentColor" stroke-width="11.5" stroke-linecap="round"><circle cx="23" cy="69" r="17"/><path d="M40 69V37"/><circle cx="69" cy="69" r="17"/><circle cx="115" cy="69" r="17"/><path d="M132 69V37"/><circle cx="161" cy="69" r="17"/><path d="M178 70V86"/></g><g transform="translate(156,1)" style="color:#f4b534"><path fill="currentColor" d="M24 0C26 18 30 22 48 24C30 26 26 30 24 48C22 30 18 26 0 24Q21.5 22 24 0Z"/></g></svg><span class="mono">DODALAB</span></div><div class="mono edition"><span>RESEARCH LOG &nbsp;</span> #0011</div></div>
+<div class="intro"><h1>새 대화 <b>인계 메모</b> 만들기</h1><p>어제 어디까지 했는지, 오늘 어디부터 시작할지 네 칸에 담아 보세요.</p></div>
+</div>
+</header>
+<main class="wrap">
+<noscript>이 파일은 자바스크립트를 지원하는 브라우저에서 열어 주세요.</noscript>
+<div class="categories">
+<div class="group" role="group" aria-label="작업 고르기">
+<button id="tab0" aria-pressed="false">내 작업</button>
+<button id="tab1" aria-pressed="true">교대 달력</button>
+<button id="tab2" aria-pressed="false">글쓰기</button>
+<button id="tab3" aria-pressed="false">개발</button>
+</div>
+<p class="small">이 페이지를 열어 둔 동안에는 작업을 바꿔도 초안이 남아요.</p>
+</div>
+<div class="pane">
+<section class="box edit" aria-labelledby="editor">
+<div class="label mono">01 &nbsp; / &nbsp; WORK NOTES</div>
+<div class="flex"><h2 id="editor"><span id="context">교대 달력</span> 메모</h2><span class="count" id="progress"></span></div>
+<div class="steps" aria-hidden="true"><i id="step0"></i><i id="step1"></i><i id="step2"></i><i id="step3"></i></div>
+<label for="goal" class="fieldHead"><b>1</b>목표</label>
+<textarea rows="2" id="goal" placeholder="무엇을 만들거나 해결하고 있었나요?" autocomplete="off"></textarea>
+<label for="state" class="fieldHead"><b>2</b>현재 상태</label>
+<textarea rows="2" id="state" placeholder="어디까지 했나요? 어떤 자료에서 확인했나요?" autocomplete="off"></textarea>
+<label for="decision" class="fieldHead"><b>3</b>지킬 결정</label>
+<textarea rows="2" id="decision" placeholder="합의한 조건과 바꾸지 않을 부분을 적어 주세요." autocomplete="off"></textarea>
+<label for="next" class="fieldHead"><b>4</b>다음 한 걸음</label>
+<textarea rows="2" id="next" placeholder="이어서 할 일과 잠시 보류한 일을 구분해 주세요." autocomplete="off"></textarea>
+<div class="divider">
+<label for="checked" class="fieldHead">마지막 확인 <small>선택</small></label>
+<input id="checked" type="text" placeholder="마지막으로 확인한 시점이나 판본" autocomplete="off">
+<label for="ask" class="fieldHead">새 대화 첫 요청 <small>선택</small></label>
+<textarea id="ask" rows="2" placeholder="새 대화에서 가장 먼저 받을 결과를 적어 보세요." autocomplete="off"></textarea>
+</div>
+</section>
+<div class="hold">
+<section class="box dark" aria-labelledby="preview">
+<div class="label mono">02 &nbsp; / &nbsp; HANDOFF</div>
+<div class="flex"><h2 id="preview">이렇게 전달해요</h2><span id="length" class="count"></span></div>
+<div class="preview">
+<textarea id="result" rows="9" aria-label="전달할 메모" readonly spellcheck="false"></textarea>
+</div>
+<p class="small" id="advice"></p>
+<p role="status" id="status" aria-live="polite"></p>
+<div class="tools">
+<button id="copy" disabled><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="7" width="12" height="13" rx="2"/><path d="M14 4V3a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h2"/></svg>메모 복사</button>
+<button id="save" disabled><svg viewBox="0 0 22 22" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" aria-hidden="true"><path d="M11 2V15m-5-5 5 5 5-5M3 15v4h16v-4"/></svg>TXT 저장</button>
+</div>
+</section>
+<p class="small safe"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="10" width="14" height="10" rx="2"/><path d="M7 10V7a4 4 0 1 1 8 0v3M11 14v2"/></svg>입력은 이 화면에서만 처리해요. 개인정보를 뺀 뒤 메모를 새 대화에 직접 붙여 넣으세요. 창을 닫거나 새로고침하기 전에 필요한 초안은 각각 저장해 주세요.</p>
+</div>
+</div>
+<section class="box primer" aria-labelledby="practice">
+<div><div class="label mono">03 &nbsp; / &nbsp; 1월 1일 아침</div>
+<h2 id="practice">오전 9시, 어떤 말이 사라질까요?</h2>
+<p>달력의 날짜 이름은 계속 ‘비번’이에요. 전날 시작한 근무가 끝나기 전까지만 퇴근 예정 시각이 붙어요. 퇴근 기준과 화면을 보는 시각을 바꿔 보세요.</p>
+<div class="group switch" role="group" aria-label="근무 종료 시각">
+<button id="old" aria-pressed="false">이전 기준 08:00</button>
+<button id="latest" aria-pressed="true">최신 기준 09:00</button>
+</div>
+</div>
+<div class="sample">
+<div class="group" role="group" aria-label="화면을 보는 시각">
+<button id="at0" aria-pressed="false">08:00</button>
+<button id="at1" aria-pressed="true">08:59</button>
+<button id="at2" aria-pressed="false">09:00</button>
+</div>
+<div aria-live="polite">
+<div class="card">
+<div class="calDay">1월<b>1</b></div>
+<div class="calMsg"><span class="small" id="now"></span><strong id="display"></strong></div>
+</div>
+<div id="explain"></div>
+</div>
+<div class="small">정해진 규칙을 적용한 가상 화면이에요. 실제 앱이나 AI에 연결되지 않고, 위 메모도 바꾸지 않아요.</div>
+</div>
+</section>
+<footer class="flex"><span class="mono">DODALAB &nbsp; ✦ &nbsp; #0011</span><span class="small">AI는 어제 하던 일을 기억할까요?</span></footer>
+</main>
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const titles=['내 작업','교대 달력','글쓰기','개발'];
+const keys=['goal','state','decision','next','checked','ask'];
+const names=['목표','현재 상태','지킬 결정','다음 한 걸음'];
+const defaults=[
+ ['','','','','',''],
+ ["교대 달력 앱의 1월 1일 아침 화면을 만들고 있어요.", "12월 31일 밤 9시에 시작한 근무는 1월 1일 오전 9시에 끝나요.", "날짜 이름 ‘비번’은 유지하고, 종료 시각 전까지만 옆에 ‘09:00 퇴근 예정’을 붙여요.", "오늘은 화면 문구만 정해요. 실제 앱 수정은 보류했어요.", "", "어제 하던 거 이어서, 아침 8시와 9시에 화면에 보일 문구를 한 줄씩 써 줘."],
+ ['처음 혼자 여행하는 분을 위한 당일치기 안내 글을 쓰고 있어요.','도입과 아침 일정까지 썼고, 오후 동선은 아직 못 정했어요.','존댓말을 쓰고, 확인하지 못한 운영 시간이나 요금은 적지 않아요.','오후에 비가 올 때 갈 만한 실내 코스를 고를 기준부터 정해요.','','도시가 아직 정해지지 않았어요. 장소를 고를 때 확인할 질문 세 개만 써 주세요.'],
+ ['독서 기록 앱에서 마지막으로 읽은 쪽을 저장할 수 있게 만들고 있어요.','숫자 입력 칸만 만들었고 저장 기능과 테스트는 아직 준비 중이에요.','기록은 기기에만 남겨요. 로그인이나 외부 전송은 추가하지 않아요.','저장할 때 허용할 값과 오류 안내를 먼저 정해요. 실제 구현은 보류했어요.','','입력이 비었을 때, 0일 때, 총 쪽수를 넘을 때 보여 줄 문구를 하나씩 제안해 주세요.']
+];
+const drafts=defaults.map(a=>a.slice());
+let active=1, serial=0;
+const result=$('result'),status=$('status');
+function refresh(){
+ serial++;
+ const a=drafts[active].map(x=>x.trim()),body=a.slice(0,4),used=body.filter(Boolean).length;
+ const lines=body.map((x,i)=>x||'['+names[i]+' 미확인]');
+ const missing=names.filter((_,i)=>!body[i]);
+ const lines2=a[4]?lines.concat(['마지막 확인 · '+a[4]]):lines;
+ const memo=(used||a[4])?'이전 작업 메모\n'+lines2.join('\n')+(a[5]?'\n\n'+a[5]:''):a[5];
+ result.value=memo;
+ result.placeholder='목표부터 한 줄씩 적어 보세요. 입력한 내용이 여기에 나타나요.';
+ $('length').textContent=Array.from(memo).length+'자';
+ $('progress').textContent=used+' / 4칸';
+ names.forEach((_,i)=>$('step'+i).className=body[i]?'ok':'');
+ $('copy').disabled=$('save').disabled=!memo;
+ $('advice').textContent=!memo?'빈칸은 나중에 채워도 괜찮아요.':used===4?'저장하기 전에 마지막 결정이 여전히 맞는지 확인해 주세요.':used||a[4]?'비워 둔 '+missing.join(' · ')+' 항목은 미확인으로 표시했어요.':'첫 요청만 담았어요. 작업 메모 네 칸은 비어 있어요.';
+ status.textContent='';
+}
+function choose(n){
+ active=n;
+ titles.forEach((_,i)=>$('tab'+i).setAttribute('aria-pressed',String(n===i)));
+ $('context').textContent=titles[n];
+ keys.forEach((k,i)=>$(k).value=drafts[n][i]);
+ refresh()
+}
+titles.forEach((_,i)=>$('tab'+i).onclick=()=>choose(i));
+keys.forEach((k,i)=>$(k).oninput=()=>{drafts[active][i]=$(k).value;refresh()});
+window.addEventListener('beforeunload',event=>{
+ if(drafts.some((a,i)=>a.some((v,j)=>v!==defaults[i][j]))){
+  event.preventDefault();event.returnValue='';
+ }
+});
+function select(){
+ result.focus();result.select();result.setSelectionRange(0,result.value.length)
+}
+$('copy').onclick=async()=>{
+ const value=result.value,who=serial;
+ if(!value)return;
+ try{
+  await navigator.clipboard.writeText(value);
+  if(who===serial)status.textContent='복사했어요. 새 대화에 붙여 넣어 주세요.'
+ }catch(e){
+  if(who!==serial)return;
+  select();let success=false;
+  try{success=document.execCommand('copy')}catch(err){}
+  status.textContent=success?'복사했어요. 새 대화에 붙여 넣어 주세요.':'메모를 선택했어요. 복사 메뉴나 Ctrl+C, ⌘+C로 복사해 주세요.'
+ }
+};
+$('save').onclick=()=>{
+ if(!result.value)return;
+ try{
+  const link=document.createElement('a');
+  if(!('download' in link))throw Error();
+  const url=URL.createObjectURL(new Blob([result.value],{type:'text/plain;charset=utf-8'}));
+  link.href=url;link.download='DODALAB_인계메모_'+titles[active].replace(/ /g,'_')+'.txt';
+  document.body.append(link);
+  try{link.click()}finally{link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)}
+  status.textContent='저장을 요청했어요. 다운로드 목록에 없다면 메모를 복사해 주세요.'
+ }catch(e){
+  select();status.textContent='TXT를 저장할 수 없어 메모를 선택했어요. 직접 복사해 주세요.'
+ }
+};
+let end=9,t=1;
+const minutes=[480,539,540],clocks=['08:00','08:59','09:00'];
+function example(){
+ const diff=end*60-minutes[t];
+ $('latest').setAttribute('aria-pressed',String(end===9));
+ $('old').setAttribute('aria-pressed',String(end===8));
+ clocks.forEach((_,i)=>$('at'+i).setAttribute('aria-pressed',String(i===t)));
+ $('now').textContent='오전 '+clocks[t];
+ $('display').textContent='비번'+(diff>0?' · 0'+end+':00 퇴근 예정':'');
+ $('explain').textContent=diff>0?'퇴근까지 '+diff+'분 남아 있어요.':diff===0?'종료 시각이 되어 예정 문구가 사라져요.':'이미 종료 시각이 지났어요.';
+}
+$('latest').onclick=()=>{end=9;example()};
+$('old').onclick=()=>{end=8;example()};
+clocks.forEach((_,i)=>$('at'+i).onclick=()=>{t=i;example()});
+choose(1);example()
+})();
+</script>
+</body>
+</html>

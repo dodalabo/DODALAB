@@ -16,11 +16,13 @@ AI의 조사, 판단, 실행 및 검증을 지원하는 공통 지침을 연구�
 | 0008 | [“30부 더” AI는 언제 되물어야 할까요?](research/0008-ump-when-to-ask.md) | 공개 |
 | 0009 | [합계는 180부, 주문도 맞을까요?](research/0009-ump-order-check.md) | 공개 |
 | 0010 | [주문서 한 장만 줘도 AI가 알아챌까요? · 크리스마스 특집](research/0010-ump-christmas-one-order.md) | 공개 |
+| 0011 | [AI는 어제 하던 일을 기억할까요?](research/0011-ump-resume-work.md) | 공개 |
 
 초기 빌드부터 순차적으로 연구 기록을 복원하여 공개합니다. 버전 원문과 검증 자료는 확인 및 공개 범위 검토 후 등록합니다.
 
 ## 독자용 자료
 
+- #0011 새 대화로 이어가기 · [인계 메모 만들기 HTML](resources/0011/DODALAB_0011_Handoff_Studio.html) · [실습지와 빈 메모 PDF](resources/0011/DODALAB_0011_Handoff_Note.pdf) · [복사용 문장 TXT](resources/0011/DODALAB_0011_Handoff_Note.txt) · [대화 기록 CSV](resources/0011/DODALAB_0011_Handoff_Results.csv)
 - #0010 크리스마스 특집 · [크리스마스 카드 공방 HTML](resources/0010/DODALAB_0010_Christmas_Studio.html) · [실습지와 선물택 PDF](resources/0010/DODALAB_0010_Christmas_Note.pdf) · [검토 요청문과 성탄 인사 TXT](resources/0010/DODALAB_0010_Christmas_Note.txt) · [검토 기록 CSV](resources/0010/DODALAB_0010_Christmas_Results.csv)
 - #0009 인쇄대장 검토 · [주문서 실습판 HTML](resources/0009/DODALAB_0009_Order_Lab.html) · [실습지 PDF](resources/0009/DODALAB_0009_Order_Note.pdf) · [복사용 요청문 TXT](resources/0009/DODALAB_0009_Order_Note.txt) · [검사 결과와 AI 판단 CSV](resources/0009/DODALAB_0009_Order_Results.csv)
 - #0008 인쇄 수량 실습 · [실습판과 수량 계산기 HTML](resources/0008/DODALAB_0008_Clarify_Lab.html) · [실습지 PDF](resources/0008/DODALAB_0008_Clarify_Note.pdf) · [복사용 요청문 TXT](resources/0008/DODALAB_0008_Clarify_Note.txt) · [첫 답과 재시도 기록 CSV](resources/0008/DODALAB_0008_Clarify_Results.csv)

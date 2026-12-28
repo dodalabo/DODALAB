@@ -14,14 +14,21 @@ Independent AI, software and automation research lab.
 
 ## 최신 연구 / Latest Research
 
+[Research Log #0011 — AI는 어제 하던 일을 기억할까요?](UMP/research/0011-ump-resume-work.md)
+
+새 대화에서 “어제 하던 거 이어서”라고 부탁했더니, 제가 기다리던 ‘비번’ 대신 아침 인사가 왔어요. 가상의 교대 달력 앱을 소재로 어떤 메모를 남겨야 결정한 일을 이어 갈 수 있는지 살펴봤어요. AI가 쓴 네 줄을 새 대화에 직접 옮겨 보기도 했어요.
+
+- [인계 메모 만들기 HTML](UMP/resources/0011/DODALAB_0011_Handoff_Studio.html) · [실습지와 빈 메모 PDF](UMP/resources/0011/DODALAB_0011_Handoff_Note.pdf) · [복사용 문장 TXT](UMP/resources/0011/DODALAB_0011_Handoff_Note.txt) · [대화 기록 CSV](UMP/resources/0011/DODALAB_0011_Handoff_Results.csv)
+- HTML을 내려받아 브라우저에서 열면 내 작업에 맞는 메모를 작성하고 복사하거나 TXT로 저장할 수 있어요.
+
+## 이전 연구 / Previous Research
+
 [Research Log #0010 — 주문서 한 장만 줘도 AI가 알아챌까요? · 크리스마스 특집](UMP/research/0010-ump-christmas-one-order.md)
 
 지난 실습에서 다른 수정본 일곱 장을 치웠어요. 원본과 수정본 한 장만 보더라도 AI는 엽서 코팅이 바뀐 걸 알아챌까요? 새로 준비한 크리스마스 주문에서는 수정본을 그대로 두고 원본 한 칸만 바꿔 봤어요.
 
 - [크리스마스 카드 공방 HTML](UMP/resources/0010/DODALAB_0010_Christmas_Studio.html) · [실습지와 선물택 PDF](UMP/resources/0010/DODALAB_0010_Christmas_Note.pdf) · [검토 요청문과 성탄 인사 TXT](UMP/resources/0010/DODALAB_0010_Christmas_Note.txt) · [검토 기록 CSV](UMP/resources/0010/DODALAB_0010_Christmas_Results.csv)
 - 카드 공방은 HTML을 내려받아 브라우저에서 열어 주세요. 오려 쓰는 선물택 네 장은 PDF 4쪽에 있어요.
-
-## 이전 연구 / Previous Research
 
 [Research Log #0009 — 합계는 180부, 주문도 맞을까요?](UMP/research/0009-ump-order-check.md)
 

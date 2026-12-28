@@ -12,6 +12,7 @@
 | 0008 | [UMP](UMP/README.md) | [“30부 더” AI는 언제 되물어야 할까요?](UMP/research/0008-ump-when-to-ask.md) | 공개 |
 | 0009 | [UMP](UMP/README.md) | [합계는 180부, 주문도 맞을까요?](UMP/research/0009-ump-order-check.md) | 공개 |
 | 0010 | [UMP](UMP/README.md) | [주문서 한 장만 줘도 AI가 알아챌까요? · 크리스마스 특집](UMP/research/0010-ump-christmas-one-order.md) | 공개 |
+| 0011 | [UMP](UMP/README.md) | [AI는 어제 하던 일을 기억할까요?](UMP/research/0011-ump-resume-work.md) | 공개 |
 
 연구 번호는 프로젝트와 게시 플랫폼을 연결하는 공통 식별자입니다. 실제 공개된 기록만 이 목록에 등록합니다.
 
